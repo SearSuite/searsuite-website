@@ -914,7 +914,7 @@ const topicSections = {
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
-    ['Cell ranges', /Range|CellPoint/],
+    ['Cell ranges', /Range|CellPoint|forEachSheetCommandCell/],
     ['Queries', /Query/],
   ],
   'sear-assembly-doc': [
@@ -1038,7 +1038,7 @@ const topicSections = {
     ],
     [
       'Selection and positions',
-      /Selection|Cursor|^compareCursor|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
+      /Selection|Cursor|^docPathsEqual$|^compareCursor|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
     ],
     ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange/],
     ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow/],
@@ -1331,7 +1331,7 @@ const topicSections = {
   ],
   'sear-domain-format': [
     ['Format a value', /format|Format|Spreadsheet|DefaultSpreadsheetFormatLocale/],
-    ['Parse dates and numbers', /parse|ExcelDate|excelDate/],
+    ['Parse dates and numbers', /parse|ExcelDate|excelDate|Serial|^EXCEL_1904_SERIAL_OFFSET$|^LAST_EXCEL_DATE_SERIAL$/],
   ],
   'sear-domain-matrix': [
     [
@@ -1351,8 +1351,10 @@ const topicSections = {
   'sear-foundation-utils': [
     ['Column labels', /columnIndexToLabel|columnLabelToIndex/],
     ['Colors', /Color/],
-    ['Value comparison', /deepEqual/],
-    ['Numeric helpers', /erf|erfc|isFormula|isNumber|toNumber/],
+    ['Cell references', /CellRef|quoteWorkbookSheetName/],
+    ['Pattern matching', /Wildcard|escapeRegExp/],
+    ['Value comparison', /deepEqual|isNonArrayObject/],
+    ['Numeric helpers', /erf|erfc|isFormula|isNumber|toNumber|^gcd$/],
   ],
   'sear-plugin-cell-border': [
     ['Border values', /BorderLine|BorderPreset|BorderSide|BorderStroke|SheetCellBorder$|BorderMatrix|BorderError/],
