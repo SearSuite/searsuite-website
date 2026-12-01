@@ -914,7 +914,7 @@ const topicSections = {
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
-    ['Cell ranges', /Range|CellPoint|forEachSheetCommandCell/],
+    ['Cell ranges', /Range|CellPoint|^forEachSheetCommandCell$/],
     ['Queries', /Query/],
   ],
   'sear-assembly-doc': [
@@ -1038,7 +1038,7 @@ const topicSections = {
     ],
     [
       'Selection and positions',
-      /Selection|Cursor|^docPathsEqual$|^compareCursor|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
+      /Selection|Cursor|^compareCursor|^docPathsEqual|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
     ],
     ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange/],
     ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow/],
@@ -1090,7 +1090,7 @@ const topicSections = {
   'sear-domain-formula-engine-ts': [
     [
       'Parse and evaluate formulas',
-      /FormulaParser|FormulaEvaluator|FormulaFormatter|FormulaLexicalScope|FormulaExecutionBudget|DependencyGraph|ParsedCellRef|CellRef|cellKey|CellKey|WorkbookFormulaFormatOptions/,
+      /FormulaParser|FormulaEvaluator|FormulaFormatter|FormulaLexicalScope|FormulaExecutionBudget|DependencyGraph|cellKey|CellKey|WorkbookFormulaFormatOptions/,
     ],
     ['Register functions', /FunctionRegistry|FormulaExternalServiceRegistry|UnavailableFormulaAddInService/],
     ['Service caches', /Cache|ServiceRegistry/],
@@ -1101,7 +1101,7 @@ const topicSections = {
       'Workbook state',
       /Workbook(?:DocumentState|Sheet|Error|Id)|SheetState|^createWorkbookDocumentState|^validateWorkbookDocumentState|^addWorkbookSheet|^removeWorkbookSheet|^moveWorkbookSheet|^renameWorkbookSheet|^setWorkbookSheetHidden|^updateWorkbookSheetState|^getWorkbookSheet/,
     ],
-    ['References', /Reference|Coordinate|CellKey|^quoteWorkbookSheetName|^isValidWorkbookReference/],
+    ['References', /Reference|Coordinate|CellKey|^isValidWorkbookReference/],
   ],
   'sear-domain-ot': [
     [
@@ -1331,7 +1331,7 @@ const topicSections = {
   ],
   'sear-domain-format': [
     ['Format a value', /format|Format|Spreadsheet|DefaultSpreadsheetFormatLocale/],
-    ['Parse dates and numbers', /parse|ExcelDate|excelDate|Serial|^EXCEL_1904_SERIAL_OFFSET$|^LAST_EXCEL_DATE_SERIAL$/],
+    ['Parse dates and numbers', /parse|ExcelDate|excelDate|ExcelSerial|excelSerial|^EXCEL_1904_SERIAL_OFFSET$|^LAST_EXCEL_DATE_SERIAL$/],
   ],
   'sear-domain-matrix': [
     [
@@ -1349,11 +1349,10 @@ const topicSections = {
     ['Register and subscribe', /Observation|SubscriptionManager/],
   ],
   'sear-foundation-utils': [
-    ['Column labels', /columnIndexToLabel|columnLabelToIndex/],
+    ['Spreadsheet references', /Column|column|CellRef|^quoteWorkbookSheetName$/],
+    ['Text patterns', /Wildcard|^escapeRegExp$/],
     ['Colors', /Color/],
-    ['Cell references', /CellRef|quoteWorkbookSheetName/],
-    ['Pattern matching', /Wildcard|escapeRegExp/],
-    ['Value comparison', /deepEqual|isNonArrayObject/],
+    ['Value checks', /deepEqual|^isNonArrayObject$/],
     ['Numeric helpers', /erf|erfc|isFormula|isNumber|toNumber|^gcd$/],
   ],
   'sear-plugin-cell-border': [
