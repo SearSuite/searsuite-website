@@ -1009,7 +1009,7 @@ const topicSections = {
     ],
     [
       'Add and switch sheets',
-      /^(?:Activate|Add|Remove|Move|Rename|Hide|Unhide)WorkbookSheet|WorkbookSheetsApi|WorkbookSheetClientsApi|WorkbookSheetEditorFactory|firstVisibleSheetId/,
+      /^(?:Activate|Add|Remove|Move|Rename|Hide|Unhide)WorkbookSheet|WorkbookSheetListObservation|WorkbookSheetsApi|WorkbookSheetClientsApi|WorkbookSheetEditorFactory|firstVisibleSheetId/,
     ],
     ['Workbook document state', /WorkbookDocument|WorkbookSheetStateCapture|^serializeWorkbook|^deserializeWorkbook/],
     [
@@ -1364,8 +1364,8 @@ const topicSections = {
     ['Set and read fills', /Plugin|Command|Input|FieldKey|Operations|^readSheetCellFills/],
   ],
   'sear-plugin-cell-format': [
-    ['Format state', /FormatMatrix|FormatReader|FormatPlugin|FormatFieldKey/],
-    ['Change and read formats', /Command|Query|Input|Operations|^readSheetCellFormats|^registerSheetCellFormat/],
+    ['Format state', /FormatMatrix|FormatReader|FormatPlugin|FormatFieldKey|^SheetCellTextStyle(?:Plugin|FieldKey)?$/],
+    ['Change and read formats', /Command|Query|Input|Operations|^readSheetCell(?:Formats|TextStyles)|^registerSheetCellFormat/],
   ],
   'sear-plugin-export': [
     ['Document codecs', /Codec|ModuleContribution/],
