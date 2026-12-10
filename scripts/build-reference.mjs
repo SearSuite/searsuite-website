@@ -907,7 +907,7 @@ const topicSections = {
     ['Sheet interaction', /Sheet|Selection|CellMatrix/],
   ],
   'sear-assembly-commands': [
-    ['Editor client', /^SheetEditor$/],
+    ['Editor client', /^(?:DocEditor|SheetEditor)$/],
     ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle/],
     ['Displayed value publication', /DisplayedValue/],
     ['Command dispatch', /^(?:Doc|Sheet)Command|^DocEditorCommand|^define(?:Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$/],
@@ -922,12 +922,12 @@ const topicSections = {
     ['Embedded editing policies', /^Sheet(?:Clipboard|Embedded|FormulaReference|Shortcut|Composition|Delete|InlineStyle|Input|Key|Text|Edit)/],
     [
       'Document plugin contracts',
-      /^(?:DocPlugin|DocRuntime|DocCaretPluginKey|DocCompositionPluginKey|DocContentRenderPluginKey|DocSelectionPluginKey)/,
+      /^(?:DocPlugin|DocRuntime|DocCaretPluginKey|DocCompositionPluginKey|DocContentRenderPluginKey|DocSelectionPluginKey|DocCompositionPlugin$|DocTextDragPlugin$|SoftBreakPlugin$)/,
     ],
-    ['Document input', /DocInteraction|DocInput|DocCaretState|DocKeyboard|DocPointer/],
+    ['Document input', /DocInteraction|DocInput|DocCaretState|DocKeyboard|DocPointer|DocClipboard|DocComposition|DocTextDrag|^ReadDocComposition|^ReadDocTextDrag/],
     ['Document rendering', /DocContent|DocRender|DocVirtual/],
     ['Register document extensions', /^registerDocPlugin|^createDocCommand|^defineDocRuntimeCapability/],
-    ['Blocks and tables', /Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable/],
+    ['Blocks and tables', /Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
     ['Text style definitions', /TextStyle|StyleKey|StylePlugin/],
     ['Style commands', /^(?:SetDoc|ToggleDoc)(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
     ['Style contributions', /^create(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
@@ -981,7 +981,7 @@ const topicSections = {
     ],
     [
       'Document state and observations',
-      /^Doc|^RichText|^registerDoc|^createRichText|^Caret|^TextInput|^Selection|^History|^Paragraph|^Table|^Bold|^Italic|^Underline|^Strikethrough|^Font|^TextColor|^InsertDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^SplitDoc|^ClearDoc|^FocusDoc|^LoadDocument|^MoveDoc|^SelectAllDoc|^RenderDoc|^UpdateDoc|^ApplyDoc|^ResizeDoc|^ScrollDoc|^ExportDoc|^CaptureDoc|^UndoDoc|^RedoDoc/,
+      /^Doc|^RichText|^registerDoc|^createRichText|^ReadDoc|^Caret|^TextInput|^Selection|^History|^Paragraph|^Table|^Bold|^Italic|^Underline|^Strikethrough|^Font|^TextColor|^InsertDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^SplitDoc|^ClearDoc|^FocusDoc|^LoadDocument|^MoveDoc|^SelectAllDoc|^RenderDoc|^UpdateDoc|^ApplyDoc|^ResizeDoc|^ScrollDoc|^ExportDoc|^CaptureDoc|^UndoDoc|^RedoDoc/,
     ],
     [
       'Sheet commands and snapshots',
@@ -1024,7 +1024,7 @@ const topicSections = {
     ['Recalculate formulas', /Formula|^RecalculateWorkbook|readWorkbookUpdatedCells/],
     [
       'History and collaboration',
-      /History|Collaboration|^UndoWorkbook|^RedoWorkbook|^ConnectWorkbook|^DisconnectWorkbook/,
+      /History|Collaboration|WorkbookChanges|^UndoWorkbook|^RedoWorkbook|^ConnectWorkbook|^DisconnectWorkbook/,
     ],
     [
       'Commands and transactions',
@@ -1034,14 +1034,14 @@ const topicSections = {
   'sear-domain-doc': [
     [
       'Document nodes',
-      /Node|Schema|RichTextChar|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
+      /Node|Schema|RichTextChar|DocClipboard|DocSelectedTextBlock|^readSelectedDocTextBlocks|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
     ],
     [
       'Selection and positions',
       /Selection|Cursor|^compareCursor|^docPathsEqual|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
     ],
-    ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange/],
-    ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow/],
+    ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange|TextWordRange|^segmentTextWords/],
+    ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow|DocTextFlow|RichTextBlockBox|^docTextFlow|^getCharTextOffset|^readDocTextFlow/],
   ],
   'sear-domain-cell-types': [
     ['Semantic cell styles and display values', /Style|RulePriority|IconShape|extractRichText|formatFormulaValue/],
@@ -1258,7 +1258,7 @@ const topicSections = {
   'sear-render-context': [
     [
       'Drawing API',
-      /^(?:RenderContext|RenderImageData|RenderNodeSemantics|RenderPointerEvent|RenderGradient|RenderImageSource|RenderPaint|RenderPattern|EventWithOffset)$/,
+      /^(?:RenderContext|RenderImageData|RenderNodeSemantics|RenderPointerEvent|RenderGradient|RenderImageSource|RenderPaint|RenderPattern|EventWithOffset|RenderTextDirection)$/,
     ],
     ['Coordinates', /Coordinate/],
     ['Canvas and SVG', /Canvas|Svg|^WebRenderContext/],
@@ -1325,8 +1325,8 @@ const topicSections = {
     ['Protocol messages', /Message|Submission|Batch|ProtocolVersion/],
   ],
   'sear-domain-commands': [
-    ['Normalized text input', /TextInput/],
-    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection/],
+    ['Normalized text input', /TextInput|TextClipboardData/],
+    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation/],
     ['Editing commands', /Command$/],
   ],
   'sear-domain-format': [
@@ -1456,6 +1456,7 @@ const topicSections = {
     ['Keyboard input', /KeyboardRouter|^Input$|^InputManager$/],
     ['Pointer capture', /PointerCapture/],
     ['Text input', /TextInput/],
+    ['Clipboard input', /TextClipboard/],
   ],
   'sear-render-metrics': [
     ['Text shaping engines', /TextShaper|TextMeasurementManager|WebTextShaperContext/],
