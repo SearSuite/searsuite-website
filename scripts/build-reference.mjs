@@ -961,6 +961,7 @@ const topicSections = {
     ['Transfer clipboard metadata', /^(?:SheetClipboard|SheetPortableClipboard)/],
   ],
   'sear-assembly-setup': [
+    ['Document zoom', /[Dd]ocZoom/],
     ['View extension composition', /DefaultDocViews|View/],
     [
       'Create an editor',
@@ -1056,7 +1057,7 @@ const topicSections = {
   'sear-domain-editor': [
     [
       'Editor and layout',
-      /SearEditor|DocLayout|DocPage|DocViewport|BlockLayout|LayoutLine|DocVerticalAlign|computeViewportRange/,
+      /SearEditor|DocBlockIndex|DocBlockMetrics|DocLayout|DocPage|DocViewport|BlockLayout|LayoutLine|DocVerticalAlign|computeViewportRange/,
     ],
     ['Snapshots and rendering', /Snapshot|Render|Raster|lockLayoutSnapshot/],
   ],
