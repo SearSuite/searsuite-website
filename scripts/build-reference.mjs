@@ -908,7 +908,7 @@ const topicSections = {
   ],
   'sear-assembly-commands': [
     ['Editor client', /^(?:DocEditor|SheetEditor)$/],
-    ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle/],
+    ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle|DocRegistryRegistrar|DocCommandRegistrations/],
     ['Displayed value publication', /DisplayedValue/],
     ['Command dispatch', /^(?:Doc|Sheet)Command|^DocEditorCommand|^define(?:Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$/],
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
@@ -930,7 +930,7 @@ const topicSections = {
     ['Blocks and tables', /Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
     ['Text style definitions', /TextStyle|StyleKey|StylePlugin/],
     ['Style commands', /^(?:SetDoc|ToggleDoc)(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
-    ['Style contributions', /^create(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
+    ['Style contributions', /^create(?:Bold|Italic|Underline|Strikethrough|Font|TextColor|BuiltinDocInlineStyle)/],
     [
       'Editing commands',
       /Command|^InsertDoc|^LoadDocument|^MoveDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^ClearDoc|^FocusDoc|^RenderDoc|^SelectAllDoc/,
@@ -957,12 +957,12 @@ const topicSections = {
       'Move and reorder ranges',
       /SheetRange|SheetMoveRange|SheetStructureMove|^intersectSheet|^isPointInSheet|^subtractSheet|^translateSheet|^createSheetRangeRule/,
     ],
-    ['Transfer formats', /SheetFormat|MatrixFormat|PortableFormat|^createMatrixFormat/],
+    ['Transfer formats', /SheetFormat|MatrixFormat|PortableFormat|^createMatrixFormat|^getMatrixUsedExtent/],
     ['Transfer clipboard metadata', /^(?:SheetClipboard|SheetPortableClipboard)/],
   ],
   'sear-assembly-setup': [
     ['Document zoom', /[Dd]ocZoom/],
-    ['View extension composition', /DefaultDocViews|View/],
+    ['View extension composition', /DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
     [
       'Create an editor',
       /^(?:createDocEditor|createSheetEditor|DocEditor|SheetEditor|DocDocumentState|SheetDocumentState|DocEditorAdapters|SheetEditorAdapters|DocEditorConfiguration|SheetEditorConfiguration)$/,
@@ -1035,7 +1035,7 @@ const topicSections = {
   'sear-domain-doc': [
     [
       'Document nodes',
-      /Node|Schema|RichTextChar|DocClipboard|DocSelectedTextBlock|^readSelectedDocTextBlocks|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
+      /Node|Schema|RichTextChar|DocClipboard|DocSelectedTextBlock|TableAttrs|TableAxisCSR|TableCellAttrs|^readTableCellSpan|^readSelectedDocTextBlocks|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
     ],
     [
       'Selection and positions',
@@ -1062,7 +1062,7 @@ const topicSections = {
     ['Snapshots and rendering', /Snapshot|Render|Raster|lockLayoutSnapshot/],
   ],
   'sear-domain-formula-engine': [
-    ['Parse expressions', /IFormulaParser|FormulaAST|FormulaNodeKind|^FormulaReferenceNode$|BinaryOp|UnaryOp/],
+    ['Parse expressions', /IFormulaParser|FormulaAST|FormulaNodeKind|^FormulaReferenceNode$|BinaryOp|UnaryOp|containsFormulaCall/],
     [
       'Resolve references',
       /^(?!moveFormulaReferences|reorderFormulaReferences).*Reference|CellKey|FormulaCellPosition|ResolvedFormulaRange|FormulaRangeSource|FormulaRangeCell|FormulaSheetMetadata|FormulaWorkbookMetadata/,
@@ -1157,7 +1157,7 @@ const topicSections = {
     ],
     [
       'Results and status',
-      /FormulaCellStatus|FormulaDependencyStatus|FormulaDependencyCellRef|FormulaIdle|^GetFormula|^WaitForFormula|^waitForFormulaIdle|^lockFormulaResultValue|^registerFormulaStatus|FormulaResult(?!Provider)|FormulaCalculationTraceObservation/,
+      /FormulaCellStatus|FormulaDependencyStatus|FormulaDependencyCellRef|FormulaIdle|^GetFormula|^WaitForFormula|^waitForFormulaIdle|^lockFormulaResultValue|^registerFormulaStatus|FormulaResult(?!Provider)|FormulaCalculationTraceObservation|readStoredFormulaError/,
     ],
     [
       'Providers and registries',
@@ -1170,7 +1170,7 @@ const topicSections = {
     ['Formula references', /Reference|FormulaRef|CrossSheet|Highlight|ColorPalette|^getFormulaReferenceColor/],
   ],
   'sear-plugin-cell-editor': [
-    ['Editing state and options', /CellDocumentFormatting|SheetCellEditorOptions|EditorState|PickedReferenceKind|CellEditDraft|CellEditModel/],
+    ['Editing state and options', /CellDocumentFormatting|SheetCellEditorOptions|EditorState|PickedReferenceKind|CellEditDraft|CellEditModel|CellEditorSheetFields/],
     [
       'Open and commit an edit',
       /^(?:SheetCellEditor(?:ExitReason|Kind|Plugin)|SheetBeginCellEditInput|SheetCancelCellEditInput|SheetCommitCellEditInput|SheetOpenCellEditorInput|BeginCellEditCommand|CancelCellEditCommand|CommitCellEditCommand|InsertCurrentDateTimeCommand|OpenCellEditorCommand|IsCellEditingQuery|getCellEditableValue)$/,
@@ -1280,8 +1280,8 @@ const topicSections = {
       'Scene graph',
       /^(?:SceneGraph|Node|RenderNode|Container|Tree|NodeProperties|RenderNodeKey|LayoutNode|BlockManager|DirtyTree|FrameDirtyTracker)$/,
     ],
-    ['Shape nodes', /BoxNode|TextNode|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode/],
-    ['Cell visuals', /CellVisual/],
+    ['Shape nodes', /BoxNode|TextNode|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip/],
+    ['Cell visuals', /CellVisual|SheetTextIndent/],
     ['Rich text rendering', /RichText/],
     ['Hit testing and spatial indexes', /HitColor|BVH|RTree|KDTree|Octree|QuadTree|SpatialHash|EventListener/],
   ],
@@ -1289,7 +1289,7 @@ const topicSections = {
     ['Renderer definitions', /RendererDefinition|defineCellRenderer/],
     [
       'Cell renderers',
-      /Cell$|CellContext|CellProperties|CellRegion|CellRenderType|^extractRichText|^formatFormulaValue|FormulaResultProvider/,
+      /Cell$|CellContext|CellProperties|CellRegion|CellRenderType|CellContentMetrics|CellMeasurementContext|CellPresentationPolicy|^extractRichText|^formatFormulaValue|FormulaResultProvider/,
     ],
     ['Renderer registration', /Registry|Factory|Coordinator/],
     ['Cell visuals', /Visual|EmbeddedEditor/],
@@ -1327,7 +1327,7 @@ const topicSections = {
   ],
   'sear-domain-commands': [
     ['Normalized text input', /TextInput|TextClipboardData/],
-    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation/],
+    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|findDocTextPath/],
     ['Editing commands', /Command$/],
   ],
   'sear-domain-format': [
@@ -1337,9 +1337,9 @@ const topicSections = {
   'sear-domain-matrix': [
     [
       'Sparse matrix storage',
-      /CSRMatrix|ISheetState|SerializedSparseMatrix|SerializationError|serializeSparseMatrix|deserializeSparseMatrix/,
+      /CSRMatrix|ISheetState|SerializedSparseMatrix|SerializationError|serializeSparseMatrix|deserializeSparseMatrix|RangeRule/,
     ],
-    ['Move and reorder ranges', /RangeMove|MoveRange|RangeReorder|MoveConflict/],
+    ['Move and reorder ranges', /RangeMove|MoveRange|RangeReorder|MoveConflict|projectMatrixStructureOperation/],
   ],
   'sear-foundation-rect': [
     ['Rectangle values', /^(?!.*Manager).*Rect|Point|emptyPositionRect|createEmptyRect/],
@@ -1365,7 +1365,7 @@ const topicSections = {
     ['Set and read fills', /Plugin|Command|Input|FieldKey|Operations|^readSheetCellFills/],
   ],
   'sear-plugin-cell-format': [
-    ['Format state', /FormatMatrix|FormatReader|FormatPlugin|FormatFieldKey|^SheetCellTextStyle(?:Plugin|FieldKey)?$/],
+    ['Format state', /FormatMatrix|FormatReader|FormatPlugin|FormatFieldKey|^SheetCellTextStyle(?:Plugin|FieldKey|Reader)?$|SheetCellProtection|MaxSheetTextIndent|readSheetCellProtections/],
     ['Change and read formats', /Command|Query|Input|Operations|^readSheetCell(?:Formats|TextStyles)|^registerSheetCellFormat/],
   ],
   'sear-plugin-export': [
@@ -1421,7 +1421,7 @@ const topicSections = {
   ],
   'sear-plugin-web-toolbar': [
     ['Toolbar commands', /Command|AdapterDefaults/],
-    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS/],
+    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebControlEventScope|WebNameBoxNavigation/],
   ],
   'sear-render': [
     ['View extensions and options', /View|ViewKey/],

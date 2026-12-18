@@ -7,18 +7,7 @@ import {
 } from "@searsuite/sear-assembly-workbook-kernel";
 import { createWorkbookEditor } from "@searsuite/sear-assembly-workbook";
 import { WorkbookFormulaPlugin } from "@searsuite/sear-assembly-workbook-kernel";
-import {
-  BrowserPlatform,
-  WebCanvasRenderContext,
-  WebScroller,
-  WebEventRegistrar,
-  WebKeyboardRouter,
-  WebPointerCapture,
-  WebTextInput,
-  WebCursorEngine,
-  WebSocketTransport,
-} from "@searsuite/sear-browser-adapters";
-import { Scroller } from "@searsuite/sear-render-scroll";
+import { BrowserPlatform, WebCanvasRenderContext, WebSocketTransport, createWebEditorAdapters, createWebSheetRenderContexts } from "@searsuite/sear-browser-adapters";
 import { SearWebBottomBar } from "@searsuite/sear-plugin-web-sheet-tabbar";
 import { WebSheetAdapterDefaults } from "@searsuite/sear-plugin-web-toolbar";
 import { createSheetEmbeddedSearCoreEditor } from "@searsuite/sear-assembly-sheet-doc";
@@ -44,31 +33,9 @@ const editor = createWorkbookEditor({
     }),
   adapters: {
     ...WebSheetAdapterDefaults,
-    platform: BrowserPlatform,
-    createRenderContexts() {
-      const renderContext = new WebCanvasRenderContext(
-        canvas,
-        false,
-        new BrowserPlatform()
-      );
-      return {
-        renderContext,
-        offScreenRenderContext: renderContext.cloneNode(),
-        hitRenderContext: renderContext.createHitNode(),
-      };
-    },
-    scroller: WebScroller,
-    eventRegistrar: WebEventRegistrar,
-    textInput: WebTextInput,
-    keyboardRouter: WebKeyboardRouter,
-    pointerCapture: WebPointerCapture,
-    cursorEngine: WebCursorEngine,
+    ...createWebEditorAdapters(canvas),
+    createRenderContexts: () => createWebSheetRenderContexts(() => new WebCanvasRenderContext(canvas, false, new BrowserPlatform())),
     collabTransport: WebSocketTransport,
-    registerEnvironment(container) {
-      container.registerInstance(Scroller.ContainerSymbol, canvas);
-      container.registerInstance(WebKeyboardRouter.eventTargetSymbol, document);
-      container.registerInstance(WebPointerCapture.eventTargetSymbol, document);
-    },
   },
 });
 
