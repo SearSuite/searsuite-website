@@ -11,6 +11,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js"
+    },
+    "./icon-artwork": {
+      "types": "./dist/IconArtwork.d.ts",
+      "import": "./dist/IconArtwork.js"
+    },
     "./sidebar-resize": {
       "types": "./dist/sidebarResize.d.ts",
       "import": "./dist/sidebarResize.js"

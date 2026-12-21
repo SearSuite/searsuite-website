@@ -1,8 +1,4 @@
-export type IconShape = readonly [tag: 'path' | 'circle' | 'rect', attributes: Record<string, string>];
-export interface IconDefinition {
-    viewBox: string;
-    shapes: readonly IconShape[];
-}
+import type { IconDefinition } from './IconDefinition.js';
 export declare const iconGroups: readonly [{
     readonly title: "Accessibility";
     readonly icons: readonly ["accessibility-001", "accessibility-002", "accessibility-003", "accessibility-004", "accessibility-005", "accessibility-006", "accessibility-007", "accessibility-008", "accessibility-009", "accessibility-010", "accessibility-011", "accessibility-012", "accessibility-013", "accessibility-014", "accessibility-015", "accessibility-016", "accessibility-017", "accessibility-018", "accessibility-019", "accessibility-020", "accessibility-021", "accessibility-022", "accessibility-023", "accessibility-024", "accessibility-025", "accessibility-026", "accessibility-027", "accessibility-028", "accessibility-029", "accessibility-030"];

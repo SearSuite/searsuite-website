@@ -7,6 +7,7 @@ export interface HeaderProps {
     onSearch?: () => void;
     onMenu?: () => void;
     menuExpanded?: boolean;
+    leading?: ReactNode;
     navigation?: ReactNode;
 }
-export declare function Header({ brand, brandHref, brandMark, searchLabel, onSearch, onMenu, menuExpanded, navigation, }: HeaderProps): import("react").JSX.Element;
+export declare function Header({ brand, brandHref, brandMark, searchLabel, onSearch, onMenu, menuExpanded, leading, navigation, }: HeaderProps): import("react").JSX.Element;

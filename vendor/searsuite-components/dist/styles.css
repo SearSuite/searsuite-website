@@ -46,6 +46,15 @@
 .searsuite-sidebar{border-right:1px solid var(--searsuite-soft-border);min-width:0;background:var(--searsuite-surface)}
 .searsuite-sidebar-scroll{position:sticky;top:calc(var(--searsuite-header-height) + var(--searsuite-subbar-height));height:calc(100vh - var(--searsuite-header-height) - var(--searsuite-subbar-height));overflow:auto;padding:24px 16px 56px 24px;scrollbar-width:thin}
 .searsuite-sidebar-title{font-size:19px;font-weight:600;line-height:1.4;margin:4px 8px 16px}
+.searsuite-sidebar-scroll:has(>.searsuite-sidebar-title-action) { --searsuite-sidebar-inset: 8px; --searsuite-sidebar-action-size: 36px; }
+.searsuite-sidebar-title-action,
+.searsuite-sidebar-title-action + nav .searsuite-group-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--searsuite-sidebar-action-size);
+  align-items: center; padding-inline: var(--searsuite-sidebar-inset); text-align: start;
+}
+.searsuite-sidebar-title-action { margin-inline: 0; }
+.searsuite-sidebar-title-action > button,
+.searsuite-sidebar-title-action + nav .searsuite-group-heading svg { justify-self: center; }
 .searsuite-sidebar-group{margin:2px 0 12px}
 .searsuite-group-heading{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border:0;background:var(--searsuite-clear);padding:9px 8px;color:var(--searsuite-text-primary);font-size:14px;font-weight:600;border-radius:6px}
 .searsuite-group-heading:hover{background:var(--searsuite-hover)}
@@ -65,6 +74,17 @@
 .searsuite-lead p{margin:0}
 .searsuite-article-actions{display:flex;align-items:center;gap:18px;margin:0 0 38px;flex-wrap:wrap}
 .searsuite-action-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--searsuite-border);background:var(--searsuite-canvas);border-radius:6px;color:var(--searsuite-text-strong);font-weight:600;padding:7px 12px;line-height:20px;box-shadow:0 1px 0 var(--searsuite-action-shadow)}
+.searsuite-primary-button, .searsuite-ghost-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
+  padding: 6px 12px; border: 1px solid transparent; border-radius: 6px;
+}
+.searsuite button.searsuite-primary-button {
+  background: var(--searsuite-primary-fill); color: var(--searsuite-text-on-primary); font-weight: 600;
+}
+.searsuite button.searsuite-primary-button:hover:enabled { background: var(--searsuite-primary-800); }
+.searsuite-ghost-button { color: var(--searsuite-text-secondary); background: transparent; }
+.searsuite-ghost-button:hover:enabled { color: var(--searsuite-text-primary); background: var(--searsuite-hover); }
+.searsuite .searsuite-dialog-actions .searsuite-primary-button:focus-visible { border-color: var(--searsuite-text-on-primary); box-shadow: inset 0 0 0 1px var(--searsuite-text-on-primary); }
 .searsuite-action-button:hover{background:var(--searsuite-action-hover)}
 .searsuite-action-button:active{background:var(--searsuite-action-active);transform:translateY(1px)}
 .searsuite-source-link{display:inline-flex;align-items:center;gap:5px;color:var(--searsuite-text-muted)!important;font-size:13px}
@@ -130,3 +150,116 @@
 @media(max-width:380px){.searsuite-crumb:nth-child(3){display:none}.searsuite-article-layout{padding-left:16px;padding-right:16px}.searsuite-brand{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.searsuite *,.searsuite *::before,.searsuite *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media(max-width:700px){.searsuite-back-to-top{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:42px;height:42px}}
+
+.searsuite-workspace-pages { min-width: 0; }
+.searsuite-cover-image { margin: 20px 0; }
+.searsuite-cover-image img { display: block; width: 100%; border-radius: 6px; }
+.searsuite-editable-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.searsuite-editable-table :is(td, th) { border: 1px solid var(--searsuite-border); padding: 10px; text-align: left; overflow-wrap: anywhere; }
+.searsuite-editable-table th { background: var(--searsuite-canvas); }
+.searsuite-editable:focus-visible { outline: 2px solid var(--searsuite-focus); outline-offset: 1px; }
+.searsuite-editable[data-placeholder]:empty::before { content: attr(data-placeholder); color: var(--searsuite-text-muted); }
+.searsuite-form-dialog { width: min(360px, 90vw); padding: 24px; border: 1px solid var(--searsuite-border); border-radius: 8px; background: var(--searsuite-surface); color: var(--searsuite-text-primary); }
+.searsuite-form-dialog::backdrop { background: var(--searsuite-backdrop); }
+.searsuite-form-dialog h2 { margin: 0 0 16px; }
+.searsuite-form-field { display: grid; gap: 5px; margin-bottom: 16px; }
+.searsuite-form-field :is(input, select) { font: inherit; padding: 8px; border: 1px solid var(--searsuite-border); border-radius: 4px; color: var(--searsuite-text-primary); background: var(--searsuite-surface); }
+.searsuite .searsuite-form-field :is(input, select, .searsuite-select-trigger):focus-visible,
+.searsuite .searsuite-dialog-actions button:focus-visible {
+  outline: none;
+  border-color: var(--searsuite-focus);
+}
+.searsuite-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.searsuite-workspace-pages + .docs-source-note { align-self: start; }
+
+/* Top-layer panels become measurable before their asynchronous toggle handler positions them. */
+.searsuite-popover, .searsuite-select-list { visibility: hidden; }
+.searsuite-popover {
+  position: fixed; inset: auto; margin: 0; width: min(292px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px); overflow: auto; padding: 16px;
+  border: 1px solid var(--searsuite-border); border-radius: 8px;
+  background: var(--searsuite-surface); color: var(--searsuite-text-primary);
+  box-shadow: 0 6px 24px var(--searsuite-dialog-shadow);
+  font-size: 14px; font-weight: 400; line-height: 1.5;
+}
+.searsuite-popover h2 { font-size: 16px; margin: 0 0 14px; }
+
+.searsuite-select-trigger, .searsuite-select-list [role=option] {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: start; overflow-wrap: anywhere;
+}
+.searsuite-select-trigger {
+  width: 100%; padding: 8px; border: 1px solid var(--searsuite-border); border-radius: 4px;
+  color: var(--searsuite-text-primary); background: var(--searsuite-surface);
+}
+.searsuite-select-trigger:hover { border-color: var(--searsuite-text-subtle); }
+.searsuite-select-trigger[aria-expanded=true] { border-color: var(--searsuite-focus); }
+.searsuite-select-trigger svg { color: var(--searsuite-text-muted); flex: none; }
+.searsuite-select-trigger[aria-expanded=true] svg { transform: rotate(180deg); }
+.searsuite-select-list {
+  position: fixed; inset: auto; margin: 0; overflow: auto; padding: 4px;
+  border: 1px solid var(--searsuite-border); border-radius: 6px;
+  color: var(--searsuite-text-primary); background: var(--searsuite-surface);
+  box-shadow: 0 6px 24px var(--searsuite-dialog-shadow);
+}
+.searsuite-select-list [role=option] { padding: 7px 9px; border-radius: 4px; cursor: pointer; }
+.searsuite-select-list [aria-selected=true] { color: var(--searsuite-selection-text); }
+.searsuite-select-list [data-active], .searsuite-select-list [role=option]:hover { background: var(--searsuite-selection); }
+
+[data-searsuite-button-size=small] {
+  --searsuite-button-height: 24px; --searsuite-button-padding: 8px;
+  --searsuite-button-font: 12px; --searsuite-button-icon: 14px;
+}
+[data-searsuite-button-size=medium] {
+  --searsuite-button-height: 32px; --searsuite-button-padding: 12px;
+  --searsuite-button-font: 14px; --searsuite-button-icon: 16px;
+}
+[data-searsuite-button-size=large] {
+  --searsuite-button-height: 40px; --searsuite-button-padding: 16px;
+  --searsuite-button-font: 16px; --searsuite-button-icon: 20px;
+}
+.searsuite button[data-searsuite-button-size] {
+  box-sizing: border-box; min-height: var(--searsuite-button-height);
+  padding: 0 var(--searsuite-button-padding); font-size: var(--searsuite-button-font); line-height: 1.4;
+}
+.searsuite .searsuite-icon-button[data-searsuite-button-size] {
+  width: var(--searsuite-button-height); height: var(--searsuite-button-height); padding: 0;
+}
+.searsuite button[data-searsuite-button-size] > svg {
+  width: var(--searsuite-button-icon); height: var(--searsuite-button-icon);
+}
+
+.searsuite.searsuite-workspace { --searsuite-subbar-height: 0px; }
+.searsuite-workspace .searsuite-header .searsuite-header-inner { flex-wrap: nowrap; justify-content: flex-start; gap: 12px; }
+.searsuite-inline-breadcrumbs { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+@media (max-width: 700px) {
+  .searsuite-workspace-pages .searsuite-inline-breadcrumbs .searsuite-crumb { display: flex; }
+  .searsuite-inline-breadcrumbs .searsuite-crumb { display: none; }
+}
+
+.searsuite-workspace .searsuite-article-layout { padding-top: 16px; }
+.searsuite-workspace-pages > .searsuite-inline-breadcrumbs { margin-bottom: 8px; }
+
+.searsuite-sidebar-footer { display: none; }
+@media (min-width: 701px) {
+  .searsuite-workspace .searsuite-shell.searsuite-resizable-shell { --searsuite-sidebar-default: clamp(220px, 20vw, 256px); }
+  .searsuite-workspace .searsuite-sidebar {
+    align-self: start; position: sticky; top: var(--searsuite-header-height);
+    height: calc(100dvh - var(--searsuite-header-height));
+    display: flex; flex-direction: column; border-right: 1px solid var(--searsuite-soft-border);
+  }
+  .searsuite-workspace .searsuite-sidebar-scroll { position: static; height: auto; min-height: 0; flex: 1; padding-top: 4px; }
+  .searsuite-workspace .searsuite-sidebar-footer {
+    display: flex; margin-top: auto;
+  }
+  .searsuite-workspace .searsuite-workspace-toggle {
+    width: 100%; height: 49px; padding-inline-start: 11px; justify-items: start;
+    border-radius: 0; border-top: 1px solid var(--searsuite-soft-border);
+    background: var(--searsuite-clear);
+  }
+  .searsuite-workspace .searsuite-workspace-toggle:focus-visible {
+    outline-offset: -2px;
+  }
+  .searsuite-workspace.searsuite-collapsed .searsuite-shell { grid-template-columns: 40px minmax(0, 1fr); }
+  .searsuite-workspace.searsuite-collapsed .searsuite-sidebar-scroll { display: none; }
+}

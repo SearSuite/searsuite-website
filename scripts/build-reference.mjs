@@ -1282,7 +1282,7 @@ const topicSections = {
       /^(?:SceneGraph|Node|RenderNode|Container|Tree|NodeProperties|RenderNodeKey|LayoutNode|BlockManager|DirtyTree|FrameDirtyTracker)$/,
     ],
     ['Shape nodes', /BoxNode|TextNode|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip/],
-    ['Cell visuals', /CellVisual|SheetTextIndent|SheetCellFont/],
+    ['Cell visuals', /CellVisual|SheetTextIndent|SheetCellFont|SelectionGridLineGaps/],
     ['Table headers and scrollbars', /SheetHeaderStyle|[Hh]orizontalScrollbar/],
     ['Rich text rendering', /RichText/],
     ['Hit testing and spatial indexes', /HitColor|BVH|RTree|KDTree|Octree|QuadTree|SpatialHash|EventListener/],
