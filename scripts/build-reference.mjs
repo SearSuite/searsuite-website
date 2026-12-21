@@ -990,7 +990,7 @@ const topicSections = {
     ],
     [
       'Sheet plugins and capabilities',
-      /^Sheet.*(?:Plugin|RuntimeCapability|RuntimeExtension)|^DefaultSheet|^defineSheetRuntimeCapability$|^registerSheetConfig|^registerSheetPlugin/,
+      /^Sheet.*(?:Plugin|RuntimeCapability|RuntimeExtension)|^Default(?:Embedded)?Sheet|^defineSheetRuntimeCapability$|^registerSheetConfig|^registerSheetPlugin/,
     ],
     [
       'Sheet viewport and session',
@@ -1190,7 +1190,7 @@ const topicSections = {
     ['Copy, cut, and paste', /Copy|Cut|Paste|SheetClipboardPlugin|SheetClipboard$|SheetClipboardPort/],
     [
       'Clipboard data and codecs',
-      /Codec|Payload|Decode|DataSource|Merged|MergePlan|MIME|VERSION|ClipboardError|ClipboardRow|ClipboardCellPoint|ClipboardRangeInput|SheetClipboardSheetIdentity|SheetClipboardCommandResult|AbstractSheetClipboard|InMemorySheetClipboard/,
+      /Codec|Payload|Decode|DataSource|Merged|MergePlan|MIME|VERSION|ClipboardError|ClipboardRow|ClipboardCellPoint|SheetClipboardFormats|ClipboardRangeInput|SheetClipboardSheetIdentity|SheetClipboardCommandResult|AbstractSheetClipboard|InMemorySheetClipboard/,
     ],
   ],
   'sear-plugin-collab': [
