@@ -982,7 +982,7 @@ const topicSections = {
     ],
     [
       'Document state and observations',
-      /^Doc|^RichText|^registerDoc|^createRichText|^ReadDoc|^Caret|^TextInput|^Selection|^History|^Paragraph|^Table|^Bold|^Italic|^Underline|^Strikethrough|^Font|^TextColor|^InsertDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^SplitDoc|^ClearDoc|^FocusDoc|^LoadDocument|^MoveDoc|^SelectAllDoc|^RenderDoc|^UpdateDoc|^ApplyDoc|^ResizeDoc|^ScrollDoc|^ExportDoc|^CaptureDoc|^UndoDoc|^RedoDoc/,
+      /^(?:Read)?(?:Native)?Doc|^RichText|^registerDoc|^createRichText|^Caret|^TextInput|^Selection|^History|^Paragraph|^Table|^Bold|^Italic|^Underline|^Strikethrough|^Font|^TextColor|^InsertDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^SplitDoc|^ClearDoc|^FocusDoc|^LoadDocument|^MoveDoc|^SelectAllDoc|^RenderDoc|^UpdateDoc|^ApplyDoc|^ResizeDoc|^ScrollDoc|^ExportDoc|^CaptureDoc|^UndoDoc|^RedoDoc/,
     ],
     [
       'Sheet commands and snapshots',
@@ -1037,12 +1037,13 @@ const topicSections = {
       'Document nodes',
       /Node|Schema|RichTextChar|DocClipboard|DocSelectedTextBlock|TableAttrs|TableAxisCSR|TableCellAttrs|^readTableCellSpan|^readSelectedDocTextBlocks|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
     ],
+    ['Table grid', /DocTable(?:Grid|ColumnRange)/],
     [
       'Selection and positions',
       /Selection|Cursor|^compareCursor|^docPathsEqual|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
     ],
     ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange|TextWordRange|^segmentTextWords/],
-    ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow|DocTextFlow|RichTextBlockBox|^docTextFlow|^getCharTextOffset|^readDocTextFlow/],
+    ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow|Viewport|DocTextFlow|RichTextBlockBox|^docTextFlow|^getCharTextOffset|^readDocTextFlow/],
   ],
   'sear-domain-cell-types': [
     ['Semantic cell styles and display values', /Style|RulePriority|IconShape|extractRichText|formatFormulaValue/],
@@ -1248,7 +1249,7 @@ const topicSections = {
   'sear-plugin-resize': [
     ['Drag to resize', /ResizeDrag|^BeginSheetResizeDrag|^EndSheetResizeDrag|^UpdateSheetResizeDrag/],
     ['Hide and unhide rows or columns', /Hide|Unhide|HiddenOriginal/],
-    ['Set row and column sizes', /Resize|Sizes|Dimension/],
+    ['Set row and column sizes', /Resize|Sizes|Dimension|AxisIndices/],
   ],
   'sear-plugin-formula-engineering': [
     [
@@ -1281,7 +1282,8 @@ const topicSections = {
       /^(?:SceneGraph|Node|RenderNode|Container|Tree|NodeProperties|RenderNodeKey|LayoutNode|BlockManager|DirtyTree|FrameDirtyTracker)$/,
     ],
     ['Shape nodes', /BoxNode|TextNode|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip/],
-    ['Cell visuals', /CellVisual|SheetTextIndent/],
+    ['Cell visuals', /CellVisual|SheetTextIndent|SheetCellFont/],
+    ['Table headers and scrollbars', /SheetHeaderStyle|[Hh]orizontalScrollbar/],
     ['Rich text rendering', /RichText/],
     ['Hit testing and spatial indexes', /HitColor|BVH|RTree|KDTree|Octree|QuadTree|SpatialHash|EventListener/],
   ],
@@ -1344,6 +1346,7 @@ const topicSections = {
   'sear-foundation-rect': [
     ['Rectangle values', /^(?!.*Manager).*Rect|Point|emptyPositionRect|createEmptyRect/],
     ['Rectangle managers', /Manager/],
+    ['Grid selection', /GridSelection/],
   ],
   'sear-foundation-subscription': [
     ['Define observations', /Definition|ObservationKind|defineEvent|defineState/],
