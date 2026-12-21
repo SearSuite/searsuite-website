@@ -794,7 +794,7 @@ const entryPoints = {
   'sear-assembly-core': ['SearCoreSheet', 'SearCoreDoc', 'Pipeline'],
   'sear-assembly-doc': ['ParagraphPlugin', 'TablePlugin', 'BoldTextStylePlugin'],
   'sear-assembly-workbook': ['createWorkbookEditor', 'WorkbookEditorConfiguration'],
-  'sear-domain-doc': ['RichDocNode', 'DocNodeRegistry', 'DocSelection', 'DocCursorPos'],
+  'sear-domain-doc': ['RichDocNode', 'DocNodeRegistry', 'DocSelectionState', 'DocSelectionRegistry', 'DocCursorPos'],
   'sear-domain-formula-engine': ['IFormulaParser', 'IFormulaEvaluator', 'IFunctionRegistry', 'FormulaFunction'],
   'sear-domain-formula-engine-ts': ['FormulaParser', 'FormulaEvaluator', 'DependencyGraph', 'FunctionRegistry'],
   'sear-domain-workbook': ['createWorkbookDocumentState'],
@@ -918,7 +918,7 @@ const topicSections = {
     ['Queries', /Query/],
   ],
   'sear-assembly-doc': [
-    ['Document state and editing model', /DocEdit|DocHistory|DocSelection|DocNavigation|HistoryPlugin|SelectionPlugin|TextInputPlugin|createDocDocumentFormatting/],
+    ['Document state and editing model', /DocEdit|DocHistory|DocSelection|DocTextSelection|DocTableSelection|DocBlockSelection|DocTextRange|DocNavigation|HistoryPlugin|SelectionPlugin|TextInputPlugin|createDocDocumentFormatting/],
     ['Embedded editing policies', /^Sheet(?:Clipboard|Embedded|FormulaReference|Shortcut|Composition|Delete|InlineStyle|Input|Key|Text|Edit)/],
     [
       'Document plugin contracts',
@@ -1040,7 +1040,7 @@ const topicSections = {
     ['Table grid', /DocTable(?:Grid|ColumnRange)/],
     [
       'Selection and positions',
-      /Selection|Cursor|^compareCursor|^docPathsEqual|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
+      /Selection|Cursor|DocCellPosition|DocCellDraft|^docTextPoint$|^findSelectionTextPoint|^compareCursor|^docPathsEqual|^getDocumentOffset|^resolveTextContent|^getTextNodeLength|^isCollapsed/,
     ],
     ['Text formatting', /Style|Format|Attribute|Grapheme|InlineText|TextRange|TextWordRange|^segmentTextWords/],
     ['Text layout', /Layout|Line|Spacing|Baseline|BlockFlow|Viewport|DocTextFlow|RichTextBlockBox|^docTextFlow|^getCharTextOffset|^readDocTextFlow/],
@@ -1329,7 +1329,7 @@ const topicSections = {
   ],
   'sear-domain-commands': [
     ['Normalized text input', /TextInput|TextClipboardData/],
-    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|findDocTextPath/],
+    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|DocSelection|findDocTextPath/],
     ['Editing commands', /Command$/],
   ],
   'sear-domain-format': [
