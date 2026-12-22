@@ -898,7 +898,7 @@ function functionSection(symbol, packageItem) {
 
 const topicSections = {
   'sear-assembly-core': [
-    ['Editor runtimes', /SearCore|SheetLifecycle|SheetEditSession|SearLifecycle/],
+    ['Editor runtimes', /SearCore|SheetLifecycle|SheetEditSession|SearLifecycle|RenderFrameScheduler/],
     [
       'Pipeline',
       /Pipeline|CommandExecution|CommandId|CommandObserver|CommandDefinition|CommittedSheetState|ContractViolation|Registry|AssemblyError/,
@@ -1140,7 +1140,7 @@ const topicSections = {
     ],
     [
       'Analysis and conflicts',
-      /Analysis|Analyze|ConfirmationError|MoveError|ContentSource|ActionDataSource|CommandDataSource/,
+      /Analysis|Analyze|ConfirmationError|MoveError|ContentSource|ActionDataSource|CommandDataSource|^transformMergedRangesByMoves$/,
     ],
   ],
   'sear-plugin-checkbox': [
