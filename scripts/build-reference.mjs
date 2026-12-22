@@ -1429,7 +1429,7 @@ const topicSections = {
   ],
   'sear-render': [
     ['View extensions and options', /View|ViewKey/],
-    ['Selection and range interaction', /Selection|RangeDrag|RangeMovePreview|AxisDragHighlight|AxisInsertionBoundary/],
+    ['Selection and range interaction', /Selection|RangeDrag|RangeMovePreview|AxisDragHighlight|AxisInsertion|AxisReorder|axisDragEdgeScrollDelta/],
     ['Cell editor presentation', /CellEditor|CellEdit/],
     ['Resize interaction', /Resize|Border/],
     ['Highlights and formula references', /Highlight|Reference|Highlighter/],
