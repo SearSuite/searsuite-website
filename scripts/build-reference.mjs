@@ -1345,6 +1345,7 @@ const topicSections = {
   ],
   'sear-foundation-rect': [
     ['Rectangle values', /^(?!.*Manager).*Rect|Point|emptyPositionRect|createEmptyRect/],
+    ['Axis changes', /^(?:AxisChange|projectAxisIndex|projectAxisInterval)$/],
     ['Rectangle managers', /Manager/],
     ['Grid selection', /GridSelection/],
   ],
