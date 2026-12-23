@@ -39,7 +39,7 @@
         <h1>Get started with SearSuite</h1>
         <p>
           SearSuite provides TypeScript modules for building spreadsheet experiences that people and AI agents can edit
-          together. Use the 0.0.8 release set to run a Sheet, a multi-Sheet Workbook
+          together. Use the 0.0.9 release set to run a Sheet, a multi-Sheet Workbook
           or a Node.js Headless editor. The browser examples share one application adapter file.
         </p>
       </header>
@@ -70,20 +70,20 @@
 cd my-searsuite-app
 npm install
 npm install \
-  @searsuite/sear-assembly-setup@0.0.8 \
-  @searsuite/sear-assembly-workbook@0.0.8 \
-  @searsuite/sear-assembly-workbook-kernel@0.0.8 \
-  @searsuite/sear-assembly-sheet-state@0.0.8 \
-  @searsuite/sear-assembly-sheet-kernel@0.0.8 \
-  @searsuite/sear-domain-workbook@0.0.5 \
-  @searsuite/sear-browser-adapters@0.0.8 \
-  @searsuite/sear-plugin-web-toolbar@0.0.8 \
-  @searsuite/sear-plugin-web-sheet-tabbar@0.0.8 \
-  @searsuite/sear-assembly-sheet-doc@0.0.8 \
-  @searsuite/sear-render-scroll@0.0.8</code></pre>
+  @searsuite/sear-assembly-setup@0.0.9 \
+  @searsuite/sear-assembly-workbook@0.0.9 \
+  @searsuite/sear-assembly-workbook-kernel@0.0.9 \
+  @searsuite/sear-assembly-sheet-state@0.0.9 \
+  @searsuite/sear-assembly-sheet-kernel@0.0.9 \
+  @searsuite/sear-domain-workbook@0.0.6 \
+  @searsuite/sear-browser-adapters@0.0.9 \
+  @searsuite/sear-plugin-web-toolbar@0.0.9 \
+  @searsuite/sear-plugin-web-sheet-tabbar@0.0.9 \
+  @searsuite/sear-assembly-sheet-doc@0.0.9 \
+  @searsuite/sear-render-scroll@0.0.9</code></pre>
           <p>
             For an existing application, run only the package install command in its project directory. Keep all
-            example dependencies pinned to the tested <code>0.0.8</code> release set. A newer source checkout
+            example dependencies pinned to the tested <code>0.0.9</code> release set. A newer source checkout
             does not change packages already installed from npm.
           </p>
         </section>
@@ -147,7 +147,10 @@ type Container = Parameters&lt;NonNullable&lt;SheetEditorAdapters['registerEnvir
 type RenderContext = ReturnType&lt;SheetEditorAdapters['createRenderContexts']&gt;['renderContext'];
 
 /** Shared browser environment bindings for an editor-owned render surface. */
-export function createWebEditorAdapters(target: HTMLElement | SVGElement) {
+export function createWebEditorAdapters(
+  target: HTMLElement | SVGElement,
+  options?: { readonly keyboardEventTarget?: EventTarget },
+) {
   return {
     platform: BrowserPlatform,
     scroller: WebScroller,
@@ -158,7 +161,7 @@ export function createWebEditorAdapters(target: HTMLElement | SVGElement) {
     cursorEngine: WebCursorEngine,
     registerEnvironment(container: Container) {
       container.registerInstance(Scroller.ContainerSymbol, target);
-      container.registerInstance(WebKeyboardRouter.eventTargetSymbol, target.ownerDocument);
+      container.registerInstance(WebKeyboardRouter.eventTargetSymbol, options?.keyboardEventTarget ?? target.ownerDocument);
       container.registerInstance(WebPointerCapture.eventTargetSymbol, target.ownerDocument);
     },
   };
@@ -397,7 +400,7 @@ if (import.meta.hot) {
           <pre data-language="bash"><code>mkdir searsuite-headless
 cd searsuite-headless
 npm init -y
-npm install @searsuite/sear-assembly-headless@0.0.8 @searsuite/sear-assembly-sheet-state@0.0.8 @searsuite/sear-assembly-sheet-kernel@0.0.8 @searsuite/sear-plugin-formula@0.0.8</code></pre>
+npm install @searsuite/sear-assembly-headless@0.0.9 @searsuite/sear-assembly-sheet-state@0.0.9 @searsuite/sear-assembly-sheet-kernel@0.0.9 @searsuite/sear-plugin-formula@0.0.9</code></pre>
           <p>Create <code>headless.mjs</code>, then run <code>node headless.mjs</code>:</p>
           <pre data-language="javascript" data-example="headless.mjs"><code>import { createEmptySheetDocumentState, serializeSheetDocumentState } from '@searsuite/sear-assembly-sheet-state';
 import { createHeadlessEditor } from '@searsuite/sear-assembly-headless';

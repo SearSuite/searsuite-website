@@ -898,6 +898,7 @@ function functionSection(symbol, packageItem) {
 
 const topicSections = {
   'sear-assembly-core': [
+    ['Board presentation', /[Bb]oardCamera|BoardPresentationExtension|BoardViewFrame/],
     ['Editor runtimes', /SearCore|SheetLifecycle|SheetEditSession|SearLifecycle|RenderFrameScheduler/],
     [
       'Pipeline',
@@ -910,7 +911,7 @@ const topicSections = {
     ['Editor client', /^(?:DocEditor|SheetEditor)$/],
     ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle|DocRegistryRegistrar|DocCommandRegistrations/],
     ['Displayed value publication', /DisplayedValue/],
-    ['Command dispatch', /^(?:Doc|Sheet)Command|^DocEditorCommand|^define(?:Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$/],
+    ['Command dispatch', /^(?:Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$/],
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
@@ -961,6 +962,7 @@ const topicSections = {
     ['Transfer clipboard metadata', /^(?:SheetClipboard|SheetPortableClipboard)/],
   ],
   'sear-assembly-setup': [
+    ['Board editor and interaction', /Board/],
     ['Document zoom', /[Dd]ocZoom/],
     ['View extension composition', /DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
     [
@@ -1112,6 +1114,7 @@ const topicSections = {
     ],
     ['Row and column operations', /Col|Row|Structure|^isResize/],
     ['Cell and rectangle operations', /Matrix|Cell|Rect|^isMatrix|^isUpdateCell|^createUpdateRect/],
+    ['Board operations', /BoardOT/],
     ['Document operations', /RichDoc|Node|String|Attrs|Schema|TextSchema/],
   ],
   'sear-foundation-platform': [
@@ -1262,7 +1265,9 @@ const topicSections = {
       'Drawing API',
       /^(?:RenderContext|RenderImageData|RenderNodeSemantics|RenderPointerEvent|RenderGradient|RenderImageSource|RenderPaint|RenderPattern|EventWithOffset|RenderTextDirection)$/,
     ],
-    ['Coordinates', /Coordinate/],
+    ['Coordinates', /Coordinate|RenderViewportSize|project(?:ViewToWorld|WorldToView)/],
+    ['Embedded editor views', /EmbeddedEditor/],
+    ['Shapes and shadows', /RoundedRectShadow|append(?:Circle|RoundedRect)Path/],
     ['Canvas and SVG', /Canvas|Svg|^WebRenderContext/],
     ['WebGL', /WebGL/],
     ['Headless rendering', /Headless/],
