@@ -911,7 +911,7 @@ const topicSections = {
     ['Editor client', /^(?:DocEditor|SheetEditor)$/],
     ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle|DocRegistryRegistrar|DocCommandRegistrations/],
     ['Displayed value publication', /DisplayedValue/],
-    ['Command dispatch', /^(?:Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$/],
+    ['Command dispatch', /^(?:Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$|^PublicCommandResult$/],
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
@@ -928,7 +928,7 @@ const topicSections = {
     ['Document input', /DocInteraction|DocInput|DocCaretState|DocKeyboard|DocPointer|DocClipboard|DocComposition|DocTextDrag|^ReadDocComposition|^ReadDocTextDrag/],
     ['Document rendering', /DocContent|DocRender|DocVirtual/],
     ['Register document extensions', /^registerDocPlugin|^createDocCommand|^defineDocRuntimeCapability/],
-    ['Blocks and tables', /Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
+    ['Blocks and tables', /DocBlock|Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
     ['Text style definitions', /TextStyle|StyleKey|StylePlugin/],
     ['Style commands', /^(?:SetDoc|ToggleDoc)(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
     ['Style contributions', /^create(?:Bold|Italic|Underline|Strikethrough|Font|TextColor|BuiltinDocInlineStyle)/],
@@ -938,7 +938,7 @@ const topicSections = {
     ],
   ],
   'sear-assembly-plugin': [
-    ['Transaction pipeline and command scope', /Pipeline|Command|Sear.*Error/],
+    ['Transaction pipeline and command scope', /Pipeline|Command|PluginPublication|Sear.*Error/],
     ['Interaction state', /SheetInteraction|SheetEditSession/],
     [
       'Plugin lifecycle',
@@ -1012,7 +1012,7 @@ const topicSections = {
     ],
     [
       'Add and switch sheets',
-      /^(?:Activate|Add|Remove|Move|Rename|Hide|Unhide)WorkbookSheet|WorkbookSheetListObservation|WorkbookSheetsApi|WorkbookSheetClientsApi|WorkbookSheetEditorFactory|firstVisibleSheetId/,
+      /^(?:Activate|Add|Remove|Move|Rename|Hide|Unhide)WorkbookSheet|WorkbookSheetListObservation|WorkbookSheetsApi|WorkbookSheetClientsApi|WorkbookSheetEditorFactory|WorkbookTabDrag|WorkbookSheetRelativeMove|firstVisibleSheetId/,
     ],
     ['Workbook document state', /WorkbookDocument|WorkbookSheetStateCapture|^serializeWorkbook|^deserializeWorkbook/],
     [
@@ -1181,7 +1181,7 @@ const topicSections = {
     ],
     [
       'Embedded document input',
-      /SheetDocument|SheetInline|SheetRangeText|SheetCellEditSelection|^HandleDocument|^ReadSelectedCellEditTextQuery|^SetCellInline|^SetRangeCell|^UpdateCellEditorDocumentSelection|^RequestCellEditorRender/,
+      /SheetDocument|SheetInline|SheetRangeText|SheetCellEditSelection|^HandleDocument|^ReadSelectedCellEditTextQuery|^CaptureSheetCellEditTextCommand|^SetCellInline|^SetRangeCell|^UpdateCellEditorDocumentSelection|^RequestCellEditorRender/,
     ],
     [
       'Formula input and references',
@@ -1334,7 +1334,7 @@ const topicSections = {
   ],
   'sear-domain-commands': [
     ['Normalized text input', /TextInput|TextClipboardData/],
-    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|DocSelection|findDocTextPath/],
+    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|DocSelection|findDocTextPath|cloneDocNodeWithFreshIds/],
     ['Editing commands', /Command$/],
   ],
   'sear-domain-format': [
