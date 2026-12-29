@@ -911,7 +911,7 @@ const topicSections = {
     ['Editor client', /^(?:DocEditor|SheetEditor)$/],
     ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle|DocRegistryRegistrar|DocCommandRegistrations/],
     ['Displayed value publication', /DisplayedValue/],
-    ['Command dispatch', /^(?:Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$|^PublicCommandResult$/],
+    ['Command dispatch', /^(?:Base|Scoped|Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Base|Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$|^PublicCommandResult$/],
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
@@ -920,7 +920,7 @@ const topicSections = {
   ],
   'sear-assembly-doc': [
     ['Document state and editing model', /DocEdit|DocHistory|DocSelection|DocTextSelection|DocTableSelection|DocBlockSelection|DocTextRange|DocNavigation|HistoryPlugin|SelectionPlugin|TextInputPlugin|createDocDocumentFormatting/],
-    ['Embedded editing policies', /^Sheet(?:Clipboard|Embedded|FormulaReference|Shortcut|Composition|Delete|InlineStyle|Input|Key|Text|Edit)/],
+    ['Embedded editing policies', /DocSheetFormat|DocPasteFormat|^Sheet(?:Border|CellFill|VerticalAlignment|Clipboard|Embedded|FormulaReference|Shortcut|Composition|Delete|InlineStyle|Input|Key|Text|Edit)/],
     [
       'Document plugin contracts',
       /^(?:DocPlugin|DocRuntime|DocCaretPluginKey|DocCompositionPluginKey|DocContentRenderPluginKey|DocSelectionPluginKey|DocCompositionPlugin$|DocTextDragPlugin$|SoftBreakPlugin$)/,
@@ -928,7 +928,7 @@ const topicSections = {
     ['Document input', /DocInteraction|DocInput|DocCaretState|DocKeyboard|DocPointer|DocClipboard|DocComposition|DocTextDrag|^ReadDocComposition|^ReadDocTextDrag/],
     ['Document rendering', /DocContent|DocRender|DocVirtual/],
     ['Register document extensions', /^registerDocPlugin|^createDocCommand|^defineDocRuntimeCapability/],
-    ['Blocks and tables', /DocBlock|Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
+    ['Blocks and tables', /DocBlock|RootBlock|Heading|List|TextBlock|SoftBreak|Paragraph|Table|LineBox|LineSpacing|SplitDoc|RichText|InsertDocTable|SoftBreakNode/],
     ['Text style definitions', /TextStyle|StyleKey|StylePlugin/],
     ['Style commands', /^(?:SetDoc|ToggleDoc)(?:Bold|Italic|Underline|Strikethrough|Font|TextColor)/],
     ['Style contributions', /^create(?:Bold|Italic|Underline|Strikethrough|Font|TextColor|BuiltinDocInlineStyle)/],
@@ -962,6 +962,8 @@ const topicSections = {
     ['Transfer clipboard metadata', /^(?:SheetClipboard|SheetPortableClipboard)/],
   ],
   'sear-assembly-setup': [
+    ['BaseBook navigation and viewport', /BaseBook|BaseNavigation|BaseViewport|^RenderBaseCommand$/],
+    ['Document table geometry', /ReadRenderedDocTableCellAlignmentQuery/],
     ['Board editor and interaction', /Board/],
     ['Document zoom', /[Dd]ocZoom/],
     ['View extension composition', /DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
@@ -1035,6 +1037,7 @@ const topicSections = {
     ],
   ],
   'sear-domain-doc': [
+    ['Text blocks and styles', /DocHeading|DocList|DocTextBlock|RichTextBorder/],
     [
       'Document nodes',
       /Node|Schema|RichTextChar|DocClipboard|DocSelectedTextBlock|TableAttrs|TableAxisCSR|TableCellAttrs|^readTableCellSpan|^readSelectedDocTextBlocks|^stringToRichDoc|^cloneRichDocument|^isDocSemanticallyEmpty|^createEmptyParagraph|^normalizeDocForEdit|^paraText/,
@@ -1060,12 +1063,13 @@ const topicSections = {
   'sear-domain-editor': [
     [
       'Editor and layout',
-      /SearEditor|DocBlockIndex|DocBlockMetrics|DocLayout|DocPage|DocViewport|BlockLayout|LayoutLine|DocVerticalAlign|computeViewportRange/,
+      /SearEditor|DocBlockIndex|DocBlockMetrics|DocLayout|DocPage|DocViewport|BlockLayout|LayoutLine|DocVerticalAlign|DocVerticalInset|computeViewportRange/,
     ],
     ['Snapshots and rendering', /Snapshot|Render|Raster|lockLayoutSnapshot/],
   ],
   'sear-domain-formula-engine': [
-    ['Parse expressions', /IFormulaParser|FormulaAST|FormulaNodeKind|^FormulaReferenceNode$|BinaryOp|UnaryOp|containsFormulaCall/],
+    ['Providers and recalculation', /FormulaProviderEntries|processReadyFormulas|scheduleFormulaChanges/],
+    ['Parse expressions', /IFormulaParser|FormulaAST|FormulaNodeKind|^FormulaReferenceNode$|BinaryOp|UnaryOp|containsFormulaCall|FormulaCallMatcher|parseStoredFormula/],
     [
       'Resolve references',
       /^(?!moveFormulaReferences|reorderFormulaReferences).*Reference|CellKey|FormulaCellPosition|ResolvedFormulaRange|FormulaRangeSource|FormulaRangeCell|FormulaSheetMetadata|FormulaWorkbookMetadata/,
@@ -1094,7 +1098,7 @@ const topicSections = {
   'sear-domain-formula-engine-ts': [
     [
       'Parse and evaluate formulas',
-      /FormulaParser|FormulaEvaluator|FormulaFormatter|FormulaLexicalScope|FormulaExecutionBudget|DependencyGraph|cellKey|CellKey|WorkbookFormulaFormatOptions/,
+      /^registerFormula|FormulaParser|FormulaEvaluator|FormulaFormatter|FormulaLexicalScope|FormulaExecutionBudget|DependencyGraph|cellKey|CellKey|WorkbookFormulaFormatOptions/,
     ],
     ['Register functions', /FunctionRegistry|FormulaExternalServiceRegistry|UnavailableFormulaAddInService/],
     ['Service caches', /Cache|ServiceRegistry/],
@@ -1108,6 +1112,7 @@ const topicSections = {
     ['References', /Reference|Coordinate|CellKey|^isValidWorkbookReference/],
   ],
   'sear-domain-ot': [
+    ['Base table operations', /Base.*OT|^BaseSchemaOperation$/],
     [
       'Operations and transforms',
       /^BaseOT$|^Operation$|^OT|TransactionOT|Transform|Clone|EncodedValue|^getAllActionNames|^transactionOTTypeKey/,
@@ -1124,7 +1129,7 @@ const topicSections = {
     ['File downloads', /FileDownload/],
   ],
   'sear-plugin-selection': [
-    ['Selection', /Selection|SelectRange|ActiveCell|^GetSelections|^GetSelection|^registerSelection/],
+    ['Selection', /Selection|SelectRange|ActiveCell|^GetSelections|^GetSelection|^registerSelection|NavigateSheetTab/],
     ['Dragging and moving', /Drag|Move|Fill|ClearSelected|RangeMove/],
     ['Highlights', /Highlight/],
   ],
@@ -1190,7 +1195,7 @@ const topicSections = {
     ['Editor interaction', /Interaction|Pointer|Drag|Pipeline|^registerSheetCellEditor/],
   ],
   'sear-plugin-clipboard': [
-    ['Copy, cut, and paste', /Copy|Cut|Paste|SheetClipboardPlugin|SheetClipboard$|SheetClipboardPort/],
+    ['Copy, cut, and paste', /Copy|Cut|Paste|sheetClipboardFormatRanges|SheetClipboardPlugin|SheetClipboard$|SheetClipboardPort/],
     [
       'Clipboard data and codecs',
       /Codec|Payload|Decode|DataSource|Merged|MergePlan|MIME|VERSION|ClipboardError|ClipboardRow|ClipboardCellPoint|SheetClipboardFormats|ClipboardRangeInput|SheetClipboardSheetIdentity|SheetClipboardCommandResult|AbstractSheetClipboard|InMemorySheetClipboard/,
@@ -1273,7 +1278,7 @@ const topicSections = {
     ['Headless rendering', /Headless/],
   ],
   'sear-render-engine': [
-    ['Render engines', /RenderEngine|RenderContextFactory|RenderViewport/],
+    ['Render engines', /RenderEngine|RenderContextFactory|RenderViewport|renderSpatialFrame/],
     [
       'Sheet data',
       /DataEngine|DataView|SheetData|CellData|CellMatrix|SheetMatrix|ProjectedOperations|^readDense|^readSheetData|^registerReadSheet/,
@@ -1286,8 +1291,8 @@ const topicSections = {
       'Scene graph',
       /^(?:SceneGraph|Node|RenderNode|Container|Tree|NodeProperties|RenderNodeKey|LayoutNode|BlockManager|DirtyTree|FrameDirtyTracker)$/,
     ],
-    ['Shape nodes', /BoxNode|TextNode|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip/],
-    ['Cell visuals', /CellVisual|SheetTextIndent|SheetCellFont|SelectionGridLineGaps/],
+    ['Shape nodes', /BoxNode|TextNode|LabelNode|IconNode|IconPath|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip|resolveOverlayClip|RenderLayer|CircleNode|RectOutlineNode|DotGridNode|drawEmbeddedSurface/],
+    ['Cell visuals', /BorderLineSegment|paintGridBorderStroke|CellVisual|SheetTextIndent|SheetCellFont|SelectionGridLineGaps/],
     ['Table headers and scrollbars', /SheetHeaderStyle|[Hh]orizontalScrollbar/],
     ['Rich text rendering', /RichText/],
     ['Hit testing and spatial indexes', /HitColor|BVH|RTree|KDTree|Octree|QuadTree|SpatialHash|EventListener/],
@@ -1334,7 +1339,7 @@ const topicSections = {
   ],
   'sear-domain-commands': [
     ['Normalized text input', /TextInput|TextClipboardData/],
-    ['Document transactions', /Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|DocSelection|findDocTextPath|cloneDocNodeWithFreshIds/],
+    ['Document transactions', /editAfterSelectionDeletion|Transaction|DocStep|DocCommandContext|DocCommand$|DocCursorDirection|DocDelete|DocNavigation|DocSelection|findDocTextPath|cloneDocNodeWithFreshIds/],
     ['Editing commands', /Command$/],
   ],
   'sear-domain-format': [
@@ -1367,7 +1372,7 @@ const topicSections = {
   ],
   'sear-plugin-cell-border': [
     ['Border values', /BorderLine|BorderPreset|BorderSide|BorderStroke|SheetCellBorder$|BorderMatrix|BorderError/],
-    ['Set and read borders', /Plugin|Command|Query|Input|FieldKey|^readSheetCellBorders/],
+    ['Set and read borders', /Plugin|Command|Query|Input|FieldKey|^readSheetCellBorders|cloneCellBorder|CellBorderOperations/],
   ],
   'sear-plugin-cell-fill': [
     ['Fill values', /CellFill$|FillMatrix|assertSheetCellFill|isSheetCellFill/],
@@ -1430,7 +1435,7 @@ const topicSections = {
   ],
   'sear-plugin-web-toolbar': [
     ['Toolbar commands', /Command|AdapterDefaults/],
-    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebControlEventScope|WebNameBoxNavigation/],
+    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebCellBorderMenu|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
   ],
   'sear-render': [
     ['View extensions and options', /View|ViewKey/],
@@ -1566,7 +1571,7 @@ const topicIntroductions = {
   },
   'sear-foundation-platform': {
     'Host platforms':
-      '`Platform` is the boundary for host timing and input. Choose `BrowserPlatform` for a web view or `HeadlessPlatform` when no visual host exists.',
+      '`Platform` is the boundary for host timing and input. Choose `WebPlatform` for a web view or `HeadlessPlatform` when no visual host exists.',
     'File downloads': '`FileDownload` lets an export feature request a download without owning browser APIs.',
   },
   'sear-plugin-selection': {

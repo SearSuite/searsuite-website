@@ -7,8 +7,8 @@ import {
 } from "@searsuite/sear-assembly-workbook-kernel";
 import { createWorkbookEditor } from "@searsuite/sear-assembly-workbook";
 import { WorkbookFormulaPlugin } from "@searsuite/sear-assembly-workbook-kernel";
-import { BrowserPlatform, WebCanvasRenderContext, WebSocketTransport, createWebEditorAdapters, createWebSheetRenderContexts } from "@searsuite/sear-browser-adapters";
-import { SearWebBottomBar } from "@searsuite/sear-plugin-web-sheet-tabbar";
+import { WebPlatform, WebCanvasRenderContext, WebSocketTransport, createWebEditorAdapters, createWebSheetRenderContexts } from "@searsuite/sear-browser-adapters";
+import { WebBottomBar } from "@searsuite/sear-plugin-web-sheet-tabbar";
 import { WebSheetAdapterDefaults } from "@searsuite/sear-plugin-web-toolbar";
 import { createSheetEmbeddedSearCoreEditor } from "@searsuite/sear-assembly-sheet-doc";
 import { createDemoWorkbook } from "./workbook";
@@ -20,7 +20,7 @@ declare global {
 }
 
 const canvas = document.getElementById("canvas") as HTMLCanvasElement;
-const bottomBar = new SearWebBottomBar(new BrowserPlatform());
+const bottomBar = new WebBottomBar(new WebPlatform());
 
 const editor = createWorkbookEditor({
   viewport: { width: canvas.clientWidth, height: canvas.clientHeight },
@@ -34,7 +34,7 @@ const editor = createWorkbookEditor({
   adapters: {
     ...WebSheetAdapterDefaults,
     ...createWebEditorAdapters(canvas),
-    createRenderContexts: () => createWebSheetRenderContexts(() => new WebCanvasRenderContext(canvas, false, new BrowserPlatform())),
+    createRenderContexts: () => createWebSheetRenderContexts(() => new WebCanvasRenderContext(canvas, false, new WebPlatform())),
     collabTransport: WebSocketTransport,
   },
 });
