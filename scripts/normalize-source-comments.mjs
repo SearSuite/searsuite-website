@@ -15,7 +15,7 @@ const runtimeDescriptions = new Map([
   ['RenderEngine', 'Schedules frames and applies a render strategy to the current scene.'],
   ['SearCoreDoc', 'Stages and commits rich-document transactions for one editor runtime.'],
   ['SheetCellEditorPlugin', 'Coordinates Sheet cell edit sessions, text input, and embedded editors.'],
-  ['SheetCursorPlugin', 'Projects Sheet interaction state into host cursor behavior.'],
+  ['CursorPlugin', 'Selects a cursor for one presentation from feature rules and active gestures.'],
   ['SheetFormulaPlugin', 'Owns formula source, dependency tracking, recalculation, and result projection.'],
   ['SheetRenderCoordinatorManager', 'Coordinates cell projection and rendering for a Sheet frame.'],
   ['SheetRenderEngine', 'Coordinates Sheet invalidation, frame scheduling, and screen-cache reuse.'],

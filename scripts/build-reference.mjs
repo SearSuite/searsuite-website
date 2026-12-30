@@ -899,7 +899,7 @@ function functionSection(symbol, packageItem) {
 const topicSections = {
   'sear-assembly-core': [
     ['Board presentation', /[Bb]oardCamera|BoardPresentationExtension|BoardViewFrame/],
-    ['Editor runtimes', /SearCore|SheetLifecycle|SheetEditSession|SearLifecycle|RenderFrameScheduler/],
+    ['Editor runtimes', /SearCore|SheetLifecycle|SheetEditSession|SearLifecycle/],
     [
       'Pipeline',
       /Pipeline|CommandExecution|CommandId|CommandObserver|CommandDefinition|CommittedSheetState|ContractViolation|Registry|AssemblyError/,
@@ -911,7 +911,7 @@ const topicSections = {
     ['Editor client', /^(?:DocEditor|SheetEditor)$/],
     ['Plugin contracts and capabilities', /Plugin|Runtime|Capability|FormulaProviderRegistry|SheetCellStyle|DocRegistryRegistrar|DocCommandRegistrations/],
     ['Displayed value publication', /DisplayedValue/],
-    ['Command dispatch', /^(?:Base|Scoped|Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Base|Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$|^PublicCommandResult$/],
+    ['Command dispatch', /^(?:Base|Scoped|Presentation|Board|Doc|Sheet)Command|^DocEditorCommand|^define(?:Base|Board|Doc|Sheet)Command|^CommandExecution(?:Phase|Result)$|^PublicCommandResult$/],
     ['Transactions', /Transaction|Pipeline|EffectCommand|LocalActionCommand|createSheetTransaction/],
     ['Selection', /Selection|SelectRange|selectRange|moveSelection|extendSelection/],
     ['Sheet structure', /Column|Row|Axis|Structure/],
@@ -942,7 +942,7 @@ const topicSections = {
     ['Interaction state', /SheetInteraction|SheetEditSession/],
     [
       'Plugin lifecycle',
-      /^(?:Plugin|PluginKey|PluginManager|PluginSpec|PluginExtension|EditorLifecycleError|EditorLifecycleErrorCode|EditorLifecycleStack)$/,
+      /^(?:Plugin|PluginKey|PluginManager|PluginSpec|PluginExtension|PresentationContributions?|PresentationPlugin|PresentationPluginOptions|installPresentationPlugins?|EditorLifecycleError|EditorLifecycleErrorCode|EditorLifecycleStack)$/,
     ],
     ['Host controls', /^(?:HeadlessToolbar|SearToolbar|SearFormulaBar)$/],
     [
@@ -966,7 +966,7 @@ const topicSections = {
     ['Document table geometry', /ReadRenderedDocTableCellAlignmentQuery/],
     ['Board editor and interaction', /Board/],
     ['Document zoom', /[Dd]ocZoom/],
-    ['View extension composition', /DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
+    ['View extension composition', /PresentationAdapters|DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
     [
       'Create an editor',
       /^(?:createDocEditor|createSheetEditor|DocEditor|SheetEditor|DocDocumentState|SheetDocumentState|DocEditorAdapters|SheetEditorAdapters|DocEditorConfiguration|SheetEditorConfiguration)$/,
@@ -1123,7 +1123,7 @@ const topicSections = {
     ['Document operations', /RichDoc|Node|String|Attrs|Schema|TextSchema/],
   ],
   'sear-foundation-platform': [
-    ['Host platforms', /Platform|FrameRequest|EventListener|ViewOffset/],
+    ['Host platforms', /Platform|FrameRequest|EventListener|ViewOffset|RenderFrameScheduler/],
     ['Network services', /WebService|WebFetch|Http/],
     ['XML evaluation', /XmlXPath|XmlDocumentParser/],
     ['File downloads', /FileDownload/],
@@ -1402,7 +1402,7 @@ const topicSections = {
   'sear-plugin-history': [
     [
       'History state',
-      /History$|HistoryPlugin|HistoryEntry|HistorySession|HistoryStatus|StatusProvider|StatusObservation/,
+      /History$|HistoryPlugin|HistoryEntry|HistorySession|HistoryStatus|HistoryTokenMeta|StatusProvider|StatusObservation/,
     ],
     ['Undo and redo', /Undo|Redo/],
   ],
@@ -1435,16 +1435,17 @@ const topicSections = {
   ],
   'sear-plugin-web-toolbar': [
     ['Toolbar commands', /Command|AdapterDefaults/],
-    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebCellBorderMenu|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
+    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebCellBorder(?:Menu|Panel)|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
   ],
   'sear-render': [
+    ['Presentation services', /OverlayPlugin|OverlayContribution|OverlayCommand|placeOverlay|ThemePlugin|ThemeContribution|I18nPlugin|I18nContribution|gridSelectionTokens/],
+    ['Pointer and zoom presentation', /Cursor|SheetGridPointerView|SheetPointerPosition|[Zz]oom/],
     ['View extensions and options', /View|ViewKey/],
-    ['Selection and range interaction', /Selection|RangeDrag|RangeMovePreview|AxisDragHighlight|AxisInsertion|AxisReorder|axisDragEdgeScrollDelta/],
+    ['Selection and range interaction', /Selection|RangeDrag|RangeMovePreview|AxisDragHighlight|AxisInsertion|AxisReorder/],
     ['Cell editor presentation', /CellEditor|CellEdit/],
     ['Resize interaction', /Resize|Border/],
     ['Highlights and formula references', /Highlight|Reference|Highlighter/],
     ['Checkbox glyphs', /Checkbox/],
-    ['Cursor and zoom presentation', /Cursor|Zoom|zoom/],
     ['Semantic style and validation projection', /StyleView|FilterVisual|numericValidation/],
     [
       'Grid and labels',
@@ -1456,10 +1457,12 @@ const topicSections = {
     ],
   ],
   'sear-render-cursor': [
-    ['Cursor engines', /CursorEngine|CursorRegistry|SheetCursorPlugin/],
+    ['Pointer targets', /Pointer/],
+    ['Drag sessions', /DragPlugin|DragSession|dragThresholdReached|dragEdgeDelta/],
+    ['Cursor engines', /CursorEngine|CursorPlugin/],
     [
       'Cursor rules',
-      /CursorPosition|CursorRule|CursorToken|PositionCursorRule|PredicateCursorRule|RegionCursorRule|TypeCursorRule/,
+      /CursorRule|CursorToken|CursorClaim/,
     ],
   ],
   'sear-render-event-engine': [
@@ -1468,17 +1471,17 @@ const topicSections = {
     ['Event values', /EventWithOffset|normalizeEventKey|getViewHandlerName/],
   ],
   'sear-render-input': [
-    ['Keyboard input', /KeyboardRouter|^Input$|^InputManager$/],
+    ['Keyboard input', /Shortcut|Focus|InputScope|KeyboardRouter|^Input$|^InputManager$/],
     ['Pointer capture', /PointerCapture/],
     ['Text input', /TextInput/],
-    ['Clipboard input', /TextClipboard/],
+    ['Clipboard input', /Clipboard/],
   ],
   'sear-render-metrics': [
     ['Text shaping engines', /TextShaper|TextMeasurementManager|WebTextShaperContext/],
     ['Shape and font values', /Shaped|TextShape|FontDescriptor/],
   ],
   'sear-render-scroll': [
-    ['Scroll state and control', /Scroller|ScrollManager|ScrollAxis|ScrollPublisher|createDefaultScrollManagerState/],
+    ['Scroll state and control', /Scroll|scrollUnitSize/],
     ['Rubber band', /RubberBand|rubberBandDistance/],
   ],
 };

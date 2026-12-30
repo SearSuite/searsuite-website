@@ -23,6 +23,7 @@ const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 const bottomBar = new WebBottomBar(new WebPlatform());
 
 const editor = createWorkbookEditor({
+  presentationPlugins: [bottomBar.createShortcutPlugin()],
   viewport: { width: canvas.clientWidth, height: canvas.clientHeight },
   documentState: createDemoWorkbook(),
   plugins: [WorkbookFormulaPlugin],
