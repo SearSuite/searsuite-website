@@ -790,8 +790,15 @@ const navigationGroups = [
 ];
 
 const entryPoints = {
-  'sear-assembly-setup': ['createSheetEditor', 'SheetEditorConfiguration', 'createDocEditor', 'DocEditor'],
-  'sear-assembly-core': ['SearCoreSheet', 'SearCoreDoc', 'Pipeline'],
+  'sear-assembly-setup': [
+    'createSheetEditor', 'SheetEditorConfiguration', 'createDocEditor', 'DocEditorConfiguration',
+    'createBoardEditor', 'BoardEditorConfiguration', 'createBaseBookEditor', 'BaseBookEditorConfiguration',
+  ],
+  'sear-assembly-core': ['SearCoreSheet', 'SearCoreDoc', 'SearCoreBoard'],
+  'sear-assembly-plugin': [
+    'BusinessPlugin', 'BusinessServicePlugin', 'PluginImplementation', 'PresentationPlugin',
+    'PresentationPluginOptions', 'PresentationContributions', 'HistoryPlugin', 'CollaborationPlugin',
+  ],
   'sear-assembly-doc': ['ParagraphPlugin', 'TablePlugin', 'BoldTextStylePlugin'],
   'sear-assembly-workbook': ['createWorkbookEditor', 'WorkbookEditorConfiguration'],
   'sear-domain-doc': ['RichDocNode', 'DocNodeRegistry', 'DocSelectionState', 'DocSelectionRegistry', 'DocCursorPos'],
@@ -800,6 +807,11 @@ const entryPoints = {
   'sear-domain-workbook': ['createWorkbookDocumentState'],
   'sear-plugin-formula': ['SheetFormulaPlugin', 'RecalcScheduler', 'FormulaResultStore'],
   'sear-plugin-selection': ['SheetSelectionPlugin'],
+  'sear-plugin-web-doc-toolbar': ['createWebDocToolbarPlugin', 'WebDocToolbar'],
+  'sear-render': ['ActionPlugin', 'ThemePlugin', 'I18nPlugin', 'OverlayPlugin'],
+  'sear-render-cursor': ['PointerPlugin', 'CursorPlugin', 'DragPlugin'],
+  'sear-render-input': ['FocusPlugin', 'ShortcutPlugin', 'ClipboardPlugin'],
+  'sear-render-scroll': ['ViewportPlugin', 'ZoomPlugin', 'RenderInvalidationPlugin', 'ScrollPlugin'],
   'sear-render-node': ['SceneGraph', 'Node', 'RenderNode'],
   'sear-render-engine': ['RenderEngine'],
   'sear-foundation-platform': ['Platform'],
@@ -821,13 +833,17 @@ async function openSheet(adapters: SheetEditorAdapters) {
 }`,
   'sear-assembly-setup:createDocEditor': `import {
   createDocEditor,
+  DocZoomView,
+  FocusDocCommand,
+  SetDocZoomCommand,
   type DocDocumentState,
   type DocEditorAdapters,
 } from '@searsuite/sear-assembly-setup';
 
 function openDocument(adapters: DocEditorAdapters, documentState: DocDocumentState) {
-  const editor = createDocEditor({ adapters, documentState });
-  editor.focus();
+  const editor = createDocEditor({ adapters, documentState, viewExtensions: [DocZoomView] });
+  editor.commands.run(SetDocZoomCommand, 1.25);
+  editor.commands.run(FocusDocCommand, undefined);
   return editor; // The host calls editor.destroy() when the view unmounts.
 }`,
   'sear-assembly-workbook:createWorkbookEditor': `import { createWorkbookEditor, type WorkbookEditorConfiguration } from '@searsuite/sear-assembly-workbook';
@@ -938,20 +954,20 @@ const topicSections = {
     ],
   ],
   'sear-assembly-plugin': [
-    ['Transaction pipeline and command scope', /Pipeline|Command|PluginPublication|Sear.*Error/],
+    ['Business plugins', /^(?:BusinessPlugin|BusinessServicePlugin|businessPluginLifecycle)$/],
+    ['Presentation plugins', /^(?:PresentationContributions?|PresentationPlugin(?:Options)?|installPresentationPlugins?)$/],
+    ['History and collaboration', /^(?:History|Collaboration|EditorCollaboration|registerCollaborationCommitSource)/],
+    ['Commands, queries, and observations', /Plugin(?:Command|Query|Observation)/],
+    ['Transaction pipeline and command scope', /Pipeline|Command|PluginPublication|notifyTransactionPlugins|Sear.*Error/],
     ['Interaction state', /SheetInteraction|SheetEditSession/],
     [
       'Plugin lifecycle',
-      /^(?:Plugin|PluginKey|PluginManager|PluginSpec|PluginExtension|PresentationContributions?|PresentationPlugin|PresentationPluginOptions|installPresentationPlugins?|EditorLifecycleError|EditorLifecycleErrorCode|EditorLifecycleStack)$/,
+      /^(?:Plugin|PluginKey|PluginManager|PluginSpec|PluginExtension|PluginImplementation|assembleEditor|assembleKernel|registerPluginServices|registerPluginContributions|EditorLifecycleError|EditorLifecycleErrorCode|EditorLifecycleStack)$/,
     ],
     ['Host controls', /^(?:HeadlessToolbar|SearToolbar|SearFormulaBar)$/],
     [
-      'Commands, queries, and observations',
-      /PluginCommand|PluginQuery|PluginObservation|hasPlugin(?:Command|Query|Observation)/,
-    ],
-    [
       'Plugin state and transactions',
-      /PluginConfig|PluginData|PluginDocument|PluginState|PluginTransaction|RegisteredPlugin|ContributionWrite|assertSheet|sealSheet|createPlugin/,
+      /PluginConfig|PluginData|PluginDocument|PluginState|PluginTransaction|RegisteredPlugin|ContributionWrite|createPlugin/,
     ],
     ['Capabilities and session state', /RuntimeCapability|SessionState/],
     [
@@ -962,10 +978,12 @@ const topicSections = {
     ['Transfer clipboard metadata', /^(?:SheetClipboard|SheetPortableClipboard)/],
   ],
   'sear-assembly-setup': [
-    ['BaseBook navigation and viewport', /BaseBook|BaseNavigation|BaseViewport|^RenderBaseCommand$/],
+    ['BaseBook navigation and viewport', /BaseBook|BaseNavigation|BaseViewport|BaseView|^RenderBaseCommand$/],
     ['Document table geometry', /ReadRenderedDocTableCellAlignmentQuery/],
     ['Board editor and interaction', /Board/],
     ['Document zoom', /[Dd]ocZoom/],
+    ['Document rendering and viewport', /Doc.*Viewport|^(?:Doc|RichText).*?(?:Render|Caret|VirtualLayout|ContentRect)|^RichText(?:BlockNode|RunNode)|^createRichTextRunRect$/],
+    ['Sheet viewport and session', /^(?:SheetViewport|registerSheetViewport|ApplyViewport|ScrollViewport|ResizeSheetViewport)/],
     ['View extension composition', /PresentationAdapters|DefaultDocViews|View|EmbeddedSheetHost|createDocEmbeddedSearCoreEditor/],
     [
       'Create an editor',
@@ -981,10 +999,6 @@ const topicSections = {
       /^(?:Doc|RichText).*Plugin|^(?:Caret|History|Selection|TextInput|Paragraph|Table)Plugin$|TextStyle|StyleKey|^RichTextInlineStyle$|^DefaultDocFeaturePlugins$|^registerDocPlugin|^registerDocFeature|^registerDefaultDocFeatures/,
     ],
     [
-      'Document rendering and viewport',
-      /^(?:Doc|RichText).*?(?:Render|Viewport|Caret|VirtualLayout|ContentRect)|^RichText(?:BlockNode|RunNode)|^createRichTextRunRect$|^registerDocViewport/,
-    ],
-    [
       'Document state and observations',
       /^(?:Read)?(?:Native)?Doc|^RichText|^registerDoc|^createRichText|^Caret|^TextInput|^Selection|^History|^Paragraph|^Table|^Bold|^Italic|^Underline|^Strikethrough|^Font|^TextColor|^InsertDoc|^SetDoc|^ToggleDoc|^DeleteDoc|^SplitDoc|^ClearDoc|^FocusDoc|^LoadDocument|^MoveDoc|^SelectAllDoc|^RenderDoc|^UpdateDoc|^ApplyDoc|^ResizeDoc|^ScrollDoc|^ExportDoc|^CaptureDoc|^UndoDoc|^RedoDoc/,
     ],
@@ -997,7 +1011,7 @@ const topicSections = {
       /^Sheet.*(?:Plugin|RuntimeCapability|RuntimeExtension)|^Default(?:Embedded)?Sheet|^defineSheetRuntimeCapability$|^registerSheetConfig|^registerSheetPlugin/,
     ],
     [
-      'Sheet viewport and session',
+      'Sheet editor services',
       /^Sheet|^registerSheet|^ApplyViewport|^ScrollViewport|^ResizeSheet|^ExportSheet|^CaptureSheet|^UnregisterSheet|^createSheet/,
     ],
     [
@@ -1270,7 +1284,7 @@ const topicSections = {
       'Drawing API',
       /^(?:RenderContext|RenderImageData|RenderNodeSemantics|RenderPointerEvent|RenderGradient|RenderImageSource|RenderPaint|RenderPattern|EventWithOffset|RenderTextDirection)$/,
     ],
-    ['Coordinates', /Coordinate|RenderViewportSize|project(?:ViewToWorld|WorldToView)/],
+    ['Coordinates', /Coordinate|RenderViewportSize|snapshotRenderViewport|project(?:ViewToWorld|WorldToView)/],
     ['Embedded editor views', /EmbeddedEditor/],
     ['Shapes and shadows', /RoundedRectShadow|append(?:Circle|RoundedRect)Path/],
     ['Canvas and SVG', /Canvas|Svg|^WebRenderContext/],
@@ -1278,7 +1292,7 @@ const topicSections = {
     ['Headless rendering', /Headless/],
   ],
   'sear-render-engine': [
-    ['Render engines', /RenderEngine|RenderContextFactory|RenderViewport|renderSpatialFrame/],
+    ['Render engines', /RenderEngine|RenderContextFactory|RenderViewport|ViewportLayer|renderSpatialFrame/],
     [
       'Sheet data',
       /DataEngine|DataView|SheetData|CellData|CellMatrix|SheetMatrix|ProjectedOperations|^readDense|^readSheetData|^registerReadSheet/,
@@ -1291,7 +1305,7 @@ const topicSections = {
       'Scene graph',
       /^(?:SceneGraph|Node|RenderNode|Container|Tree|NodeProperties|RenderNodeKey|LayoutNode|BlockManager|DirtyTree|FrameDirtyTracker)$/,
     ],
-    ['Shape nodes', /BoxNode|TextNode|LabelNode|IconNode|IconPath|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip|resolveOverlayClip|RenderLayer|CircleNode|RectOutlineNode|DotGridNode|drawEmbeddedSurface/],
+    ['Shape nodes', /BoxNode|TextNode|LabelNode|IconNode|IconPath|DashedLine|Affix|ViewportOverlay|ClipRegion|StickyNode|SheetCorner|createDragGuideNode|applyClip|resolveOverlayClip|(?:Retained)?RenderLayer|CircleNode|RectOutlineNode|DotGridNode|drawEmbeddedSurface/],
     ['Cell visuals', /BorderLineSegment|paintGridBorderStroke|CellVisual|SheetTextIndent|SheetCellFont|SelectionGridLineGaps/],
     ['Table headers and scrollbars', /SheetHeaderStyle|[Hh]orizontalScrollbar/],
     ['Rich text rendering', /RichText/],
@@ -1429,17 +1443,22 @@ const topicSections = {
     ],
     ['Keys and row order', /SortKey|SortValue|SortDirection|SortPermutation|^createSheetSortPermutation/],
   ],
+  'sear-plugin-web-doc-toolbar': [
+    ['Document toolbar', /WebDocToolbar/],
+    ['Document menus', /WebDocTableMenu|WebDocBlockHandlePlugin/],
+  ],
   'sear-plugin-web-sheet-tabbar': [
     ['Tab and status models', /Adapter|Model|TabBarItem|WorkbookBinding|CreateSheetStateInput/],
     ['Web controls', /Web|CSS|MountOptions/],
   ],
   'sear-plugin-web-toolbar': [
     ['Toolbar commands', /Command|AdapterDefaults/],
-    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebCellHighlightDialog|WebCellBorder(?:Menu|Panel)|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
+    ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebStatusNotice|focusWebSheetSurface|WebCellHighlightDialog|WebCellBorder(?:Menu|Panel)|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
   ],
   'sear-render': [
+    ['Feature actions', /ActionPlugin|ActionDescriptor|ActionContribution|PresentationActions|InvokeAction|registerHistoryActions/],
     ['Presentation services', /OverlayPlugin|OverlayContribution|OverlayCommand|placeOverlay|ThemePlugin|ThemeContribution|I18nPlugin|I18nContribution|gridSelectionTokens/],
-    ['Pointer and zoom presentation', /Cursor|SheetGridPointerView|SheetPointerPosition|[Zz]oom/],
+    ['Pointer and zoom presentation', /Cursor|SheetGridPointerView|SheetPointerPosition|SheetFilterHeaderTargetKey|registerSheetFilterTarget|[Zz]oom/],
     ['View extensions and options', /View|ViewKey/],
     ['Selection and range interaction', /Selection|RangeDrag|RangeMovePreview|AxisDragHighlight|AxisInsertion|AxisReorder/],
     ['Cell editor presentation', /CellEditor|CellEdit/],
@@ -1481,6 +1500,8 @@ const topicSections = {
     ['Shape and font values', /Shaped|TextShape|FontDescriptor/],
   ],
   'sear-render-scroll': [
+    ['Viewport and zoom', /Viewport|Zoom/],
+    ['Frame scheduling', /RenderInvalidation|RenderContribution/],
     ['Scroll state and control', /Scroll|scrollUnitSize/],
     ['Rubber band', /RubberBand|rubberBandDistance/],
   ],
@@ -1527,6 +1548,12 @@ const topicIntroductions = {
     'Text style definitions': 'Style keys identify the attributes stored on inline text runs.',
   },
   'sear-assembly-plugin': {
+    'Business plugins':
+      'Sheet, Doc, Board and BaseBook use the same business lifecycle. Register feature services before resolving plugins so each editor can inject its own dependencies.',
+    'Presentation plugins':
+      'Pass plugin constructors through `presentationPlugins` on a visual editor. Each plugin registers its contributions in `onInitialize` and returns cleanup for that mount. Higher priorities win. Releasing an override restores the previous contribution for its key.',
+    'History and collaboration':
+      'A domain adapter registers undo and redo behavior with `HistoryPlugin`. `CollaborationPlugin` routes remote operations to their owners and prevents echoing those operations back to the host channel.',
     'Capabilities and session state':
       'Capabilities expose editor-local services to plugins. Session state captures local UI state for restore without making it document content.',
     'Move and reorder ranges':
@@ -1534,6 +1561,8 @@ const topicIntroductions = {
     'Transfer formats': 'Format transfer contributions copy feature-owned formatting alongside cell values.',
   },
   'sear-assembly-setup': {
+    'Document zoom':
+      'Add `DocZoomView` to `viewExtensions`. Use `SetDocZoomCommand` to set the scale, `ReadDocZoomQuery` to read it and `DocZoomObservation` to update host controls.',
     'Plugin and session setup':
       'A session snapshot holds local editor state for remounting. Durable Sheet and Doc content stays in the document state.',
   },
@@ -1654,6 +1683,38 @@ const topicIntroductions = {
       'Hide commands retain the original dimensions so an unhide operation can restore them.',
     'Set row and column sizes':
       'Resize commands write row or column dimensions; read helpers expose the values used by rendering.',
+  },
+  'sear-plugin-web-doc-toolbar': {
+    'Document toolbar':
+      'Create the toolbar binding with `createWebDocToolbarPlugin()`, pass its `plugin` through the editor’s `presentationPlugins`, then call `createToolbar(editor)` on that binding.',
+  },
+  'sear-render': {
+    'Feature actions':
+      'Features contribute actions to `ActionPlugin`. Menus read the current label and enabled state through `ReadPresentationActionsQuery`. Invoking an action checks its owner again before running the command.',
+    'Presentation services':
+      'Use `ThemePlugin` for visual tokens and `I18nPlugin` for interface labels. `OverlayPlugin` tracks active panels and restores focus when the top panel is cancelled.',
+  },
+  'sear-render-cursor': {
+    'Pointer targets':
+      'Register hit tests and input handlers on the injected `PointerPlugin`. A handler receives a local position and the winning semantic target. Returning `true` stops lower-priority handlers.',
+    'Cursor engines':
+      'Use `CursorPlugin` to register cursor rules by position and priority. `registerPointerTarget` lets a rule reuse a feature’s existing hit test.',
+    'Drag sessions':
+      '`DragPlugin` manages pointer capture, frame requests and temporary cursor changes for the active gesture. The owning feature sends its changes through editor commands.',
+  },
+  'sear-render-input': {
+    'Keyboard input':
+      '`FocusPlugin` selects the active input scope. Features register shortcuts with `ShortcutPlugin` for their own scope or for the whole editor.',
+    'Clipboard input':
+      'Register a contribution with `ClipboardPlugin` to handle clipboard operations for a particular focus scope.',
+  },
+  'sear-render-scroll': {
+    'Viewport and zoom':
+      '`ViewportPlugin` shares host size notifications. `ZoomPlugin` routes scale requests to the active feature’s command. The feature derives its logical viewport from the host dimensions and scale.',
+    'Frame scheduling':
+      'Register a paint callback with `RenderInvalidationPlugin`. Repeated requests share a frame. A host can flush pending work for one owner before reading its surface.',
+    'Scroll state and control':
+      '`ScrollPlugin` dispatches gestures to matching regions in priority order. Unconsumed movement can reach a parent viewport.',
   },
   'sear-render-registry': {
     'Renderer registration':
