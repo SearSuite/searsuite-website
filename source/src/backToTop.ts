@@ -1,4 +1,4 @@
-import { attachBackToTop } from 'searsuite-components/back-to-top';
+import { createSiteBindings } from './web/siteAdapters';
 
-document.querySelectorAll<HTMLButtonElement>('[data-searsuite-component="BackToTop"]')
-  .forEach(attachBackToTop);
+const detach = createSiteBindings().backToTop();
+if (import.meta.hot) import.meta.hot.dispose(detach);

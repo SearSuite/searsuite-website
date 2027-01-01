@@ -66,6 +66,9 @@ for (const item of content) {
   });
 }
 mkdirSync(resolve(root, 'src'), { recursive: true });
+for (const name of ['adapters', 'web']) {
+  cpSync(resolve(sourceRoot, 'src', name), resolve(root, 'src', name), { recursive: true });
+}
 for (const name of ['main.ts', 'docs.ts', 'reference.ts', 'backToTop.ts']) {
   cpSync(resolve(sourceRoot, 'src', name), resolve(root, 'src', name));
 }

@@ -1021,7 +1021,7 @@ const topicSections = {
   ],
   'sear-assembly-workbook': [['Create a visual workbook', /WorkbookEditor|WorkbookSheetEditorFactory|createWorkbookEditor/]],
   'sear-assembly-workbook-kernel': [
-    ['Business runtime assembly', /createWorkbookRuntime|WorkbookRuntimeConfiguration|WorkbookSheetClientFactory/],
+    ['Business runtime assembly', /createWorkbookRuntime|WorkbookRuntimeConfiguration|WorkbookSheetClientFactory|^bindWorkbookCallbacks$/],
     [
       'Create a workbook editor',
       /WorkbookEditor|^createWorkbookEditor|WorkbookPlugin|WorkbookRuntimeCapability|^resolveWorkbookPlugins|^registerWorkbookPlugin|^defineWorkbookRuntimeCapability/,
@@ -1143,6 +1143,7 @@ const topicSections = {
     ['File downloads', /FileDownload/],
   ],
   'sear-plugin-selection': [
+    ['Selected axes', /^selectedAxisIntervals$/],
     ['Selection', /Selection|SelectRange|ActiveCell|^GetSelections|^GetSelection|^registerSelection|NavigateSheetTab/],
     ['Dragging and moving', /Drag|Move|Fill|ClearSelected|RangeMove/],
     ['Highlights', /Highlight/],
@@ -1209,7 +1210,7 @@ const topicSections = {
     ['Editor interaction', /Interaction|Pointer|Drag|Pipeline|^registerSheetCellEditor/],
   ],
   'sear-plugin-clipboard': [
-    ['Copy, cut, and paste', /Copy|Cut|Paste|sheetClipboardFormatRanges|SheetClipboardPlugin|SheetClipboard$|SheetClipboardPort/],
+    ['Copy, cut, and paste', /Copy|Cut|Paste|sheetClipboardDraftText|sheetClipboardFormatRanges|SheetClipboardPlugin|SheetClipboard$|SheetClipboardPort/],
     [
       'Clipboard data and codecs',
       /Codec|Payload|Decode|DataSource|Merged|MergePlan|MIME|VERSION|ClipboardError|ClipboardRow|ClipboardCellPoint|SheetClipboardFormats|ClipboardRangeInput|SheetClipboardSheetIdentity|SheetClipboardCommandResult|AbstractSheetClipboard|InMemorySheetClipboard/,
@@ -1444,8 +1445,8 @@ const topicSections = {
     ['Keys and row order', /SortKey|SortValue|SortDirection|SortPermutation|^createSheetSortPermutation/],
   ],
   'sear-plugin-web-doc-toolbar': [
-    ['Document toolbar', /WebDocToolbar/],
-    ['Document menus', /WebDocTableMenu|WebDocBlockHandlePlugin/],
+    ['Document toolbar', /DocToolbar|DocTableSizePicker/],
+    ['Document menus', /DocTableMenu|DocBlockHandle|DocAction|DocMenuAction/],
   ],
   'sear-plugin-web-sheet-tabbar': [
     ['Tab and status models', /Adapter|Model|TabBarItem|WorkbookBinding|CreateSheetStateInput/],
@@ -1453,6 +1454,9 @@ const topicSections = {
   ],
   'sear-plugin-web-toolbar': [
     ['Toolbar commands', /Command|AdapterDefaults/],
+    ['Validation and feedback', /ValidationFeedback|StatusNotice|ToolbarHint/],
+    ['Dialog options', /CellFormatDialog|SheetDeleteCells|SheetGoTo|SheetHyperlink|ToolbarDialogOptions/],
+    ['Control adapters', /Adapter|^Toolbar.*Factory|ControlEvent|NameBox|parseAddress|SheetContextAction|SheetFreezeSelection|ApplyBorder/],
     ['Web controls', /Toolbar|FormulaBar|Clipboard|ConditionalRule|ICONS|CSS|WebStatusNotice|focusWebSheetSurface|WebCellHighlightDialog|WebCellBorder(?:Menu|Panel)|createCellFillPalette|WebControlEventScope|WebNameBoxNavigation/],
   ],
   'sear-render': [
